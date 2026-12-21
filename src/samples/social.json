@@ -1,0 +1,126 @@
+{
+  "mode": "replay",
+  "title": "Social Media",
+  "prompt": "Find public Reddit posts about urban gardening and sort them by score.",
+  "charges": [
+    {
+      "tool": "litescrape/reddit/search",
+      "cost": 0.00015
+    },
+    {
+      "tool": "Gemini · design",
+      "cost": 0.00015
+    }
+  ],
+  "trace": {
+    "count": 20,
+    "candidates": [
+      {
+        "name": "litescrape/reddit/search",
+        "price": 0.00015
+      }
+    ],
+    "selected": "litescrape/reddit/search",
+    "reason": "social media Reddit search posts"
+  },
+  "date": "2026-12-21",
+  "blocks": [
+    {
+      "kind": "Studio",
+      "code": " function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }function App({state,set,data}){const posts=Array.isArray(_optionalChain([data, 'optionalAccess', _ => _.posts]))?data.posts:[];const dir=_nullishCoalesce(state.dir, () => (\"desc\"));const minScore=Number(_nullishCoalesce(state.minScore, () => (0)));const q=(_nullishCoalesce(state.q, () => (\"\"))).toLowerCase().trim();const filtered=posts.filter(p=>(Number(_nullishCoalesce(_optionalChain([p, 'optionalAccess', _2 => _2.score]), () => (0)))>=minScore)&&(!q||(String(_nullishCoalesce(_optionalChain([p, 'optionalAccess', _3 => _3.title]), () => (\"\"))).toLowerCase().includes(q)||String(_nullishCoalesce(_optionalChain([p, 'optionalAccess', _4 => _4.subreddit]), () => (\"\"))).toLowerCase().includes(q)||String(_nullishCoalesce(_optionalChain([p, 'optionalAccess', _5 => _5.author]), () => (\"\"))).toLowerCase().includes(q)))).sort((a,b)=>dir===\"desc\"?Number(_nullishCoalesce(_optionalChain([b, 'optionalAccess', _6 => _6.score]), () => (0)))-Number(_nullishCoalesce(_optionalChain([a, 'optionalAccess', _7 => _7.score]), () => (0))):Number(_nullishCoalesce(_optionalChain([a, 'optionalAccess', _8 => _8.score]), () => (0)))-Number(_nullishCoalesce(_optionalChain([b, 'optionalAccess', _9 => _9.score]), () => (0))));const top=filtered[0];return __vendNode('div', { style: {width:\"100%\",background:\"#f4f8f5\",color:\"#142419\",fontFamily:\"system-ui,sans-serif\"},}, __vendNode('div', { style: {background:\"#1f6f43\",color:\"#ffffff\",padding:\"16px\",borderRadius:\"16px\"},}, __vendNode('svg', { viewBox: \"0 0 24 24\"   , width: \"24\", height: \"24\", style: {display:\"block\",marginBottom:\"6px\"},}, __vendNode('circle', { cx: \"12\", cy: \"12\", r: \"10\", fill: \"#a7f3c5\", opacity: \"0.25\",}), __vendNode('path', { d: \"M12 19V9M12 14c-3 0-5-2-5-5 3 0 5 2 5 5zm0-2c3 0 5-2 5-5-3 0-5 2-5 5z\"               , stroke: \"#ffffff\", strokeWidth: \"2\", fill: \"none\",})), __vendNode('div', { style: {fontSize:\"14px\",opacity:0.9},}, \"First result · score\" ), __vendNode('div', { style: {fontSize:\"28px\",fontWeight:700},}, top?Number(_nullishCoalesce(top.score, () => (0))):0), __vendNode('div', { style: {fontSize:\"14px\",marginTop:\"2px\"},}, top?(_nullishCoalesce(top.title, () => (\"Untitled\"))):\"No matching posts\")), __vendNode('div', { style: {display:\"flex\",gap:\"8px\",marginTop:\"12px\",flexWrap:\"wrap\"},}, __vendNode('input', { value: _nullishCoalesce(state.q, () => (\"\")), onChange: e=>set({q:e.target.value}), placeholder: \"Filter posts\" , style: {flex:\"1 1 140px\",padding:\"10px 12px\",borderRadius:\"12px\",border:\"1px solid #b7d3c2\",background:\"#ffffff\",color:\"#142419\",fontSize:\"14px\"},}), __vendNode('input', { type: \"number\", value: _nullishCoalesce(state.minScore, () => (0)), onChange: e=>set({minScore:e.target.value}), placeholder: \"Min score\" , style: {width:\"96px\",padding:\"10px 12px\",borderRadius:\"12px\",border:\"1px solid #b7d3c2\",background:\"#ffffff\",color:\"#142419\",fontSize:\"14px\"},}), __vendNode('button', { onClick: ()=>set({dir:dir===\"desc\"?\"asc\":\"desc\"}), style: {padding:\"10px 14px\",borderRadius:\"12px\",border:\"none\",background:\"#1f6f43\",color:\"#ffffff\",fontSize:\"14px\",fontWeight:600},}, dir===\"desc\"?\"High to Low\":\"Low to High\")), __vendNode('div', { style: {marginTop:\"12px\",display:\"flex\",flexDirection:\"column\",gap:\"8px\"},}, filtered.map((p,i)=>__vendNode('div', { key: _nullishCoalesce(_optionalChain([p, 'optionalAccess', _10 => _10.id]), () => (i)), style: {background:\"#ffffff\",borderRadius:\"16px\",padding:\"14px\",border:\"1px solid #d7e7dd\"},}, __vendNode('div', { style: {display:\"flex\",justifyContent:\"space-between\",alignItems:\"baseline\",gap:\"8px\"},}, __vendNode('span', { style: {fontSize:\"28px\",fontWeight:700,color:\"#1f6f43\"},}, Number(_nullishCoalesce(_optionalChain([p, 'optionalAccess', _11 => _11.score]), () => (0)))), __vendNode('span', { style: {fontSize:\"14px\",color:\"#3b5845\"},}, \"r/\", _nullishCoalesce(_optionalChain([p, 'optionalAccess', _12 => _12.subreddit]), () => (\"unknown\")))), __vendNode('div', { style: {fontSize:\"15px\",fontWeight:600,marginTop:\"4px\"},}, _nullishCoalesce(_optionalChain([p, 'optionalAccess', _13 => _13.title]), () => (\"Untitled\"))), __vendNode('div', { style: {fontSize:\"14px\",color:\"#3b5845\",marginTop:\"4px\"},}, _nullishCoalesce(_optionalChain([p, 'optionalAccess', _14 => _14.author]), () => (\"Unknown\")), \" · \"  , Number(_nullishCoalesce(_optionalChain([p, 'optionalAccess', _15 => _15.num_comments]), () => (0))), \" comments\" )))))}",
+      "data": {
+        "search_parameters": {
+          "limit": 5,
+          "after": null,
+          "q": "urban gardening",
+          "sort": "relevance",
+          "time": "all",
+          "type": "posts"
+        },
+        "posts": [
+          {
+            "id": "t3_1if97en",
+            "title": "Rate my urban garden",
+            "link": "https://www.reddit.com/r/UrbanGardening/comments/1if97en/rate_my_urban_garden/",
+            "author": "/u/nirtz",
+            "published_at": "2025-02-01T15:52:34.535000+00:00",
+            "updated_at": null,
+            "content_html": null,
+            "subreddit": "UrbanGardening",
+            "subreddit_id": "t5_2vunn",
+            "author_id": "t2_frxpk",
+            "score": 2419,
+            "num_comments": 44,
+            "nsfw": false,
+            "spoiler": false
+          },
+          {
+            "id": "t3_ohh0i7",
+            "title": "This is my urban garden garden in central London and my front yard recently converted into community garden!",
+            "link": "https://www.reddit.com/r/UrbanGardening/comments/ohh0i7/this_is_my_urban_garden_garden_in_central_london/",
+            "author": "/u/spicymoustache",
+            "published_at": "2021-07-10T11:29:15.466000+00:00",
+            "updated_at": null,
+            "content_html": null,
+            "subreddit": "UrbanGardening",
+            "subreddit_id": "t5_2vunn",
+            "author_id": "t2_75ek0azu",
+            "score": 226,
+            "num_comments": 9,
+            "nsfw": false,
+            "spoiler": false
+          },
+          {
+            "id": "t3_ohgyav",
+            "title": "My urban garden in central London it’s almost done! Also, my front yard is now converted into vegetable garden for the community!",
+            "link": "https://www.reddit.com/r/Permaculture/comments/ohgyav/my_urban_garden_in_central_london_its_almost_done/",
+            "author": "/u/spicymoustache",
+            "published_at": "2021-07-10T11:24:13.957000+00:00",
+            "updated_at": null,
+            "content_html": null,
+            "subreddit": "Permaculture",
+            "subreddit_id": "t5_2qkib",
+            "author_id": "t2_75ek0azu",
+            "score": 1115,
+            "num_comments": 41,
+            "nsfw": false,
+            "spoiler": false
+          },
+          {
+            "id": "t3_1mqxeky",
+            "title": "My urban garden. Its not much, but when I moved in 2 years ago it was basically just asphalt",
+            "link": "https://www.reddit.com/r/gardening/comments/1mqxeky/my_urban_garden_its_not_much_but_when_i_moved_in/",
+            "author": "/u/_n3ll_",
+            "published_at": "2025-08-15T13:10:22.183000+00:00",
+            "updated_at": null,
+            "content_html": null,
+            "subreddit": "gardening",
+            "subreddit_id": "t5_2qhkh",
+            "author_id": "t2_jroal5pa9",
+            "score": 2228,
+            "num_comments": 132,
+            "nsfw": false,
+            "spoiler": false
+          },
+          {
+            "id": "t3_1oq60nz",
+            "title": "On urban gardening",
+            "link": "https://www.reddit.com/r/CuratedTumblr/comments/1oq60nz/on_urban_gardening/",
+            "author": "/u/Eireika",
+            "published_at": "2025-11-06T18:00:39.765000+00:00",
+            "updated_at": null,
+            "content_html": null,
+            "subreddit": "CuratedTumblr",
+            "subreddit_id": "t5_3x5kfw",
+            "author_id": "t2_gdrsc",
+            "score": 633,
+            "num_comments": 71,
+            "nsfw": false,
+            "spoiler": false
+          }
+        ],
+        "billed": true
+      }
+    }
+  ]
+}

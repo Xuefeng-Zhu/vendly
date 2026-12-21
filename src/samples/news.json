@@ -1,0 +1,80 @@
+{
+  "title": "News",
+  "prompt": "Make a space exploration news reader with a keyword filter.",
+  "trace": {
+    "count": 20,
+    "candidates": [
+      {
+        "name": "litescrape/google/news",
+        "price": 0.00015
+      }
+    ],
+    "selected": "litescrape/google/news",
+    "reason": "news technology"
+  },
+  "charges": [
+    {
+      "tool": "litescrape/google/news",
+      "cost": 0.00015
+    },
+    {
+      "tool": "Gemini · retry",
+      "cost": 0.00015
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "Studio",
+      "code": " function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }function App({state,set,data}){const q=_nullishCoalesce(state.q, () => (\"\"));const src=_nullishCoalesce(state.src, () => (\"All\"));const arts=Array.isArray(_optionalChain([data, 'optionalAccess', _ => _.articles]))?data.articles:[];const sources=[\"All\",...Array.from(new Set(arts.map(a=>_optionalChain([a, 'optionalAccess', _2 => _2.source])).filter(Boolean)))];const terms=q.toLowerCase().trim().split(/\\s+/).filter(Boolean);const hits=arts.filter(a=>{const okSrc=src===\"All\"||_optionalChain([a, 'optionalAccess', _3 => _3.source])===src;const hay=((_nullishCoalesce(_optionalChain([a, 'optionalAccess', _4 => _4.title]), () => (\"\")))+\" \"+(_nullishCoalesce(_optionalChain([a, 'optionalAccess', _5 => _5.source]), () => (\"\")))+\" \"+(_nullishCoalesce(_optionalChain([a, 'optionalAccess', _6 => _6.published_at]), () => (\"\")))).toLowerCase();const okQ=terms.every(t=>hay.includes(t));return okSrc&&okQ;});return __vendNode('div', { style: {background:\"#f3f5ff\",color:\"#0f172a\",fontFamily:\"system-ui,sans-serif\",width:\"100%\"},}, __vendNode('div', { style: {background:\"#3730a3\",color:\"#ffffff\",padding:\"18px\",borderRadius:\"16px\",display:\"flex\",justifyContent:\"space-between\",alignItems:\"center\",gap:\"12px\"},}, __vendNode('div', { style: {display:\"flex\",alignItems:\"center\",gap:\"12px\"},}, __vendNode('svg', { viewBox: \"0 0 36 36\"   , width: \"36\", height: \"36\",}, __vendNode('circle', { cx: \"18\", cy: \"18\", r: \"16\", fill: \"#4f46e5\",}), __vendNode('circle', { cx: \"12\", cy: \"12\", r: \"2.2\", fill: \"#c7d2fe\",}), __vendNode('path', { d: \"M18 8l3 7 7 3-7 3-3 7-3-7-7-3 7-3z\"       , fill: \"#ffffff\",})), __vendNode('div', null, __vendNode('div', { style: {fontSize:\"12px\",opacity:.85},}, _nullishCoalesce(_optionalChain([data, 'optionalAccess', _7 => _7.search_parameters, 'optionalAccess', _8 => _8.q]), () => (\"space exploration\"))), __vendNode('div', { style: {fontSize:\"28px\",fontWeight:700,lineHeight:1.1},}, hits.length, \" / \"  , arts.length))), __vendNode('div', { style: {fontSize:\"14px\",fontWeight:600},}, \"Matching items\" )), __vendNode('div', { style: {marginTop:\"12px\",display:\"flex\",gap:\"8px\",flexWrap:\"wrap\"},}, __vendNode('input', { value: q, onChange: e=>set({q:e.target.value}), placeholder: \"Filter keywords...\" , 'aria-label': \"Filter keywords\" , style: {flex:\"1 1 170px\",padding:\"10px 12px\",borderRadius:\"16px\",border:\"1px solid #c7d2fe\",background:\"#ffffff\",color:\"#0f172a\",fontSize:\"15px\"},}), __vendNode('select', { value: src, onChange: e=>set({src:e.target.value}), 'aria-label': \"Filter source\" , style: {padding:\"10px 12px\",borderRadius:\"16px\",border:\"1px solid #c7d2fe\",background:\"#ffffff\",color:\"#0f172a\",fontSize:\"15px\"},}, sources.map(s=>__vendNode('option', { key: s, value: s,}, s))), (q||src!==\"All\")&&__vendNode('button', { onClick: ()=>set({q:\"\",src:\"All\"}), style: {padding:\"10px 14px\",borderRadius:\"16px\",border:\"none\",background:\"#e0e7ff\",color:\"#3730a3\",fontSize:\"14px\",fontWeight:600},}, \"Clear\")), __vendNode('div', { style: {marginTop:\"12px\",display:\"flex\",flexDirection:\"column\",gap:\"10px\"},}, hits.map((a,i)=>__vendNode('div', { key: i, style: {background:\"#ffffff\",borderRadius:\"16px\",padding:\"14px\",border:\"1px solid #e0e7ff\"},}, __vendNode('div', { style: {fontSize:\"15px\",fontWeight:600,lineHeight:1.35},}, _nullishCoalesce(_optionalChain([a, 'optionalAccess', _9 => _9.title]), () => (\"Untitled item\"))), __vendNode('div', { style: {marginTop:\"6px\",fontSize:\"14px\",color:\"#475569\"},}, _nullishCoalesce(_optionalChain([a, 'optionalAccess', _10 => _10.source]), () => (\"Unknown source\")), \" · \"  , _nullishCoalesce(_optionalChain([a, 'optionalAccess', _11 => _11.published_at]), () => (\"Date unavailable\"))))), hits.length===0&&__vendNode('div', { style: {background:\"#ffffff\",borderRadius:\"16px\",padding:\"14px\",fontSize:\"15px\",color:\"#475569\"},}, \"No matching items.\"  )))}",
+      "data": {
+        "search_parameters": {
+          "q": "space exploration",
+          "hl": "en-US",
+          "gl": "US",
+          "limit": 6
+        },
+        "articles": [
+          {
+            "title": "Watch SpaceX launch its Starship Flight 16 megarocket on Dec. 21 after pad abort (livestream schedule) - Space",
+            "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPWEVOMDZBTzJTb2RjRkdIdHZjU0NyTTZNX2RxNGEyZDB4WGpXWDRQdkhGeExfZ21tX0RfcXFnaGd3Wmp1RnNqZnhBRFM4WVNhUWpTdFdDd25MX3lsdzhxcHRMeVZ3Wk9lVUYyS3NVZ3V4WVJpSEZuTmJvUXdodk8tT0dIamdBd3EyNkd2Z0VvUklmQVBCaWtDeFJxWE1TSVZPUjczSzh3VjlfcTlkRGxXZHFkQTFYMldGczV5Y0tOZ3RockhKZHRfSUZKVQ?oc=5",
+            "published_at": "Sun, 20 Dec 2026 21:40:14 GMT",
+            "source": "Space"
+          },
+          {
+            "title": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. 21? (Full mission timeline) - Space",
+            "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOYk5BcWlGbVZjeUp5dlpPRklvU0NDRlEzX2o0bHFEM2l2MnladTdOSHMwaHNTbkNZRFFMQ3RYVFRoY1dweWcwcllzd3h2V3FzRnpES3FmRmFleDRNWExwMzZUQVlvSXFoMEdVazNVMHFtYkVlWTVzaWlYcHRxSUhKN2l2Vmt5TDdPTjNoeTRhZ0MzM0pCODExR3NnUWtyMFlmRnN2Z09pQUVGWHpzMlBXTDk0QUFmbmlWYnNxNEduYjFMZWRGQXgxUnFFZUxEX21JTFE?oc=5",
+            "published_at": "Sun, 20 Dec 2026 16:10:44 GMT",
+            "source": "Space"
+          },
+          {
+            "title": "NASA's Voyager 1 probe continues to challenge NASA's engineers in unique problem solving - Space Explored",
+            "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPMFI1MDNaYkgtclZ4M0htNzRweldoUzVLVkp1SUl3bjVCMDhFcjN3NXJ0YUh4dDNEOVEzbW9mem12NVhlQXBrck9TdUc3UGF0NTVZM0w5d2IzMWl2NjB5dVZBNE5lR3g5Z1prTTF3aWpIRTZCcmFzWlVYZkRFM3FFdWNJb1NIeS1PZ2diM0x5VWs2T1ZrZ0RsdnpGcXBPejA2bE9zc1AyVDlleUxZSHhucURxRTR6UTdjV2lLa2p1a281QQ?oc=5",
+            "published_at": "Sat, 19 Dec 2026 20:06:00 GMT",
+            "source": "Space Explored"
+          },
+          {
+            "title": "NASA Updates Exploration Architecture to Align with Space Policy - NASA (.gov)",
+            "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOaTBidTZDa2NlQVNPOHdlTVl5bFhEZ2d1ekFUaVlMYjBGYW1SaGExWTM2YXRpeHk2T1hGdjZJd2ZEQmJSMnhPV25LSHNrdFN2R0ZlT01wY1ZoZmNRUFFpTlBndmZjTVg0aUo3U25yOXJCMjV2TlB1cG52ZUZsRTh0WFBmcVBLRUJWSm1BQVMtakdwOUtWWko2OUhB?oc=5",
+            "published_at": "Thu, 17 Dec 2026 16:52:46 GMT",
+            "source": "NASA (.gov)"
+          },
+          {
+            "title": "Senate Clears NASA Authorization Bill, Now to the President - Space Policy Online",
+            "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPLVBWU2hqeUxtOThaMDhqcExqZllNQzZhSVpPX2swVVpJU3NYek9oRmVuY0VncjdTZTBLUUdQa3hQQTBRWnRTVzBtSlowRS10bC0zbVI0R0k2MHJFaVFld0xXeElILVJ5MlVVWjNzc2ZDNzVNeWNjNXFTME1LOUJQNms1X0UtOG5wMjd2aTdDRU0ybzQ?oc=5",
+            "published_at": "Sat, 19 Dec 2026 04:14:00 GMT",
+            "source": "Space Policy Online"
+          },
+          {
+            "title": "A dizzying year for space – 8 essential reads on space exploration in 2026 - The Conversation",
+            "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMW5PamdwUmt4Wkg1cGJGVGVrM1d4Y05hODlJLUZoN0p1WFJvMjh1QXdud1dRcnNaWXhWcUV1T3ktSjhyQXNwYndZMjFZdEowUURXYmtVRVBvUVdLTDFlQ0c4Sko1WWVCb05qdmVqM0FDZS1EU0RQQmNHR0dDVHNtbHlQSHcwSWtQakhWSnYxdnBlcC16TUdqY3RmNzk5cDB1TmhKU2hKNVdPN3c?oc=5",
+            "published_at": "Fri, 18 Dec 2026 13:32:45 GMT",
+            "source": "The Conversation"
+          }
+        ],
+        "billed": true
+      }
+    }
+  ],
+  "date": "2026-12-21",
+  "mode": "replay"
+}

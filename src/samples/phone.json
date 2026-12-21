@@ -1,0 +1,56 @@
+{
+  "title": "Phone & Messaging",
+  "prompt": "Check the format of fictional US number +14155550123 and show the normalized number.",
+  "trace": {
+    "count": 20,
+    "candidates": [
+      {
+        "name": "api.kadec0.xyz/v1/phone-validate",
+        "price": 0.02
+      }
+    ],
+    "selected": "api.kadec0.xyz/v1/phone-validate",
+    "reason": "phone number validation country code"
+  },
+  "charges": [
+    {
+      "tool": "api.kadec0.xyz/v1/phone-validate",
+      "cost": 0.02
+    },
+    {
+      "tool": "Gemini · retry",
+      "cost": 0.00015
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "Studio",
+      "code": " function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }function App({state,set,data}){const items=_nullishCoalesce(_optionalChain([data, 'optionalAccess', _ => _.items]), () => ([]));const base=_nullishCoalesce(items[0], () => ({}));const inputVal=_nullishCoalesce(_nullishCoalesce(state.raw, () => (base.phone_number)), () => (\"\"));const fmt=_nullishCoalesce(state.fmt, () => (\"e164\"));const custom=state.raw!==undefined;const digits=inputVal.replace(/[^0-9+]/g,\"\");const normalized=!custom?(fmt===\"e164\"?base.e164:fmt===\"national\"?base.national_format:base.international_format):digits.startsWith(\"+1\")&&digits.length===12?(fmt===\"national\"?\"(\"+digits.slice(2,5)+\") \"+digits.slice(5,8)+\"-\"+digits.slice(8):fmt===\"international\"?\"+1 \"+digits.slice(2,5)+\"-\"+digits.slice(5,8)+\"-\"+digits.slice(8):digits):digits.length===10?(fmt===\"national\"?\"(\"+digits.slice(0,3)+\") \"+digits.slice(3,6)+\"-\"+digits.slice(6):fmt===\"international\"?\"+1 \"+digits.slice(0,3)+\"-\"+digits.slice(3,6)+\"-\"+digits.slice(6):\"+1\"+digits):digits||\"Missing number\";const valid=!custom?Boolean(base.valid):/^\\+?1?\\d{10}$/.test(digits.replace(/^\\+/,\"\"));const missing=!custom&&!base.phone_number;return __vendNode('div', { style: {width:\"100%\",background:\"#f5f7fb\",color:\"#101828\",fontFamily:\"system-ui,sans-serif\",fontSize:15,lineHeight:1.45},}, __vendNode('div', { style: {background:\"#1d4ed8\",color:\"#ffffff\",padding:18,borderRadius:16},}, __vendNode('div', { style: {fontSize:13,letterSpacing:0.4,opacity:0.9},}, valid?\"VALID FORMAT\":\"CHECK FORMAT\"), __vendNode('div', { style: {fontSize:28,fontWeight:700,marginTop:4,wordBreak:\"break-word\"},}, normalized), __vendNode('div', { style: {fontSize:14,opacity:0.92,marginTop:6},}, !custom?(base.region||\"Region missing\")+\" · +\"+(_nullishCoalesce(base.country_code, () => (\"—\")))+\" · \"+(base.phone_type||\"Type missing\"):\"Editable check · Numbering-plan pattern\")), __vendNode('div', { style: {padding:14,display:\"flex\",flexDirection:\"column\",gap:12},}, __vendNode('div', { style: {background:\"#ffffff\",borderRadius:16,padding:14},}, __vendNode('label', { style: {display:\"block\",fontSize:14,fontWeight:600,marginBottom:6},}, \"Number to check (editable example)\"    ), __vendNode('input', { value: inputVal, onChange: (e)=>set({raw:e.target.value}), style: {width:\"100%\",boxSizing:\"border-box\",padding:10,fontSize:15,borderRadius:12,border:\"1px solid #cbd5e1\",color:\"#101828\",background:\"#ffffff\"},} ), missing&&__vendNode('div', { style: {color:\"#b45309\",fontSize:14,marginTop:6},}, \"Required phone_number field missing; enter a number above.\"       ), __vendNode('div', { style: {display:\"flex\",gap:8,marginTop:10,flexWrap:\"wrap\"},}, [[\"e164\",\"E.164\"],[\"national\",\"National\"],[\"international\",\"International\"]].map(([k,lbl])=>__vendNode('button', { key: k, onClick: ()=>set({fmt:k}), style: {padding:\"8px 12px\",borderRadius:12,border:\"1px solid #1d4ed8\",background:fmt===k?\"#1d4ed8\":\"#ffffff\",color:fmt===k?\"#ffffff\":\"#1d4ed8\",fontSize:14,fontWeight:600,cursor:\"pointer\"},}, lbl)))), __vendNode('div', { style: {background:\"#ffffff\",borderRadius:16,padding:14,fontSize:14},}, __vendNode('div', { style: {fontWeight:600,marginBottom:6},}, \"Metadata snapshot\" ), __vendNode('div', null, \"Possible: \" , String(!custom?base.is_possible:valid)), __vendNode('div', null, \"Carrier: \" , custom?\"Not checked\":(_nullishCoalesce(base.carrier, () => (\"Not provided\")))), __vendNode('div', null, \"Timezones: \" , !custom&&_optionalChain([base, 'access', _2 => _2.timezones, 'optionalAccess', _3 => _3.length])?base.timezones.join(\", \"):\"Not provided\"), __vendNode('div', { style: {marginTop:6,color:\"#475467\"},}, base.check||\"Numbering-plan check only; does not verify live line status.\"))))}",
+      "data": {
+        "count": 1,
+        "items": [
+          {
+            "type": "phone_validation",
+            "phone_number": "+14155550123",
+            "valid": true,
+            "is_possible": true,
+            "possibility": "is_possible",
+            "e164": "+14155550123",
+            "national_format": "(415) 555-0123",
+            "international_format": "+1 415-555-0123",
+            "country_code": 1,
+            "region": "US",
+            "phone_type": "fixed_line_or_mobile",
+            "carrier": null,
+            "timezones": [
+              "America/Los_Angeles"
+            ],
+            "check": "numbering-plan check (libphonenumber metadata): says whether the number is valid and what kind of range it belongs to, not whether the line is live or in service"
+          }
+        ]
+      }
+    }
+  ],
+  "date": "2026-12-21",
+  "mode": "replay"
+}

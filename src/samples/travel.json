@@ -1,0 +1,315 @@
+{
+  "mode": "replay",
+  "title": "Travel",
+  "prompt": "Compare one-way flights from SFO to LAX on 2027-01-15 for one adult, filter by departure time.",
+  "charges": [
+    {
+      "tool": "serpapi/google/flights",
+      "cost": 0.015
+    },
+    {
+      "tool": "Gemini · design",
+      "cost": 0.00015
+    }
+  ],
+  "trace": {
+    "count": 20,
+    "candidates": [
+      {
+        "name": "serpapi/google/flights",
+        "price": 0.015
+      }
+    ],
+    "selected": "serpapi/google/flights",
+    "reason": "travel Google Flights search SFO to LAX"
+  },
+  "date": "2026-12-21",
+  "blocks": [
+    {
+      "kind": "Studio",
+      "code": " function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } }function App({state,set,data}){const flights=Array.isArray(data)?data:[];const win=_nullishCoalesce(state.win, () => (\"all\"));const sortBy=_nullishCoalesce(state.sort, () => (\"price\"));const getHour=f=>{const s=String(_nullishCoalesce(f.departure, () => (\"\")));const p=s.split(\" \");const t=(_nullishCoalesce(_nullishCoalesce(p[1], () => (p[0])), () => (\"\"))).split(\":\");return Number(t[0]);};const filtered=flights.filter(f=>{const h=getHour(f);if(win===\"morning\")return h>=5&&h<12;if(win===\"afternoon\")return h>=12&&h<17;if(win===\"evening\")return h>=17&&h<=23;return true;}).sort((a,b)=>sortBy===\"duration\"?(_nullishCoalesce(a.duration, () => (1e9)))-(_nullishCoalesce(b.duration, () => (1e9))):(_nullishCoalesce(a.price, () => (1e9)))-(_nullishCoalesce(b.price, () => (1e9))));const best=_nullishCoalesce(filtered[0], () => (null));const fmtDur=m=>typeof m===\"number\"?Math.floor(m/60)+\"h \"+String(m%60).padStart(2,\"0\")+\"m\":\"--\";return __vendNode('div', { style: {fontFamily:\"system-ui,-apple-system,sans-serif\",color:\"#102a43\",background:\"#ffffff\",width:\"100%\"},}, __vendNode('div', { style: {background:\"#eef6ff\",borderRadius:\"16px\",padding:\"16px\",marginBottom:\"12px\",border:\"1px solid #cce3ff\"},}, __vendNode('div', { style: {fontSize:\"12px\",fontWeight:600,letterSpacing:\"0.04em\",color:\"#0b57d0\"},}, \"SFO TO LAX · 2027-01-15 · 1 ADULT\"       ), __vendNode('div', { style: {display:\"flex\",alignItems:\"baseline\",justifyContent:\"space-between\",marginTop:\"6px\",gap:\"8px\",flexWrap:\"wrap\"},}, __vendNode('div', { style: {fontSize:\"28px\",fontWeight:700,color:\"#0b57d0\"},}, best&&typeof best.price===\"number\"?\"$\"+best.price:\"No match\"), __vendNode('div', { style: {fontSize:\"14px\",fontWeight:600,color:\"#102a43\"},}, best?(_nullishCoalesce(best.airline, () => (\"Airline\")))+\" · \"+fmtDur(best.duration):\"Adjust departure filter\")), __vendNode('div', { style: {fontSize:\"13px\",color:\"#486581\",marginTop:\"4px\"},}, best?\"Departs \"+(_nullishCoalesce(best.departure, () => (\"--\")))+\" · \"+(best.stops===0?\"Nonstop\":(_nullishCoalesce(best.stops, () => (\"?\")))+\" stops\"):\"Showing \"+filtered.length+\" of \"+flights.length+\" snapshot flights\")), __vendNode('div', { style: {display:\"flex\",gap:\"6px\",flexWrap:\"wrap\",marginBottom:\"10px\"},}, [[\"all\",\"All times\"],[\"morning\",\"Morning 5-12\"],[\"afternoon\",\"Afternoon 12-17\"],[\"evening\",\"Evening 17-24\"]].map(([k,lbl])=>{const active=win===k;return __vendNode('button', { key: k, onClick: ()=>set({win:k}), style: {padding:\"7px 11px\",borderRadius:\"16px\",border:active?\"1px solid #0b57d0\":\"1px solid #d9e2ec\",background:active?\"#0b57d0\":\"#f8fafc\",color:active?\"#ffffff\":\"#102a43\",fontSize:\"13px\",fontWeight:600,cursor:\"pointer\"},}, lbl);})), __vendNode('div', { style: {display:\"flex\",alignItems:\"center\",justifyContent:\"space-between\",marginBottom:\"10px\",gap:\"8px\"},}, __vendNode('span', { style: {fontSize:\"13px\",color:\"#486581\"},}, filtered.length, \" flights\" ), __vendNode('label', { style: {fontSize:\"13px\",color:\"#102a43\",display:\"flex\",alignItems:\"center\",gap:\"6px\"},}, \"Sort\", __vendNode('select', { value: sortBy, onChange: e=>set({sort:e.target.value}), style: {padding:\"6px 10px\",borderRadius:\"12px\",border:\"1px solid #bcccdc\",background:\"#ffffff\",color:\"#102a43\",fontSize:\"13px\"},}, __vendNode('option', { value: \"price\",}, \"Lowest price\" ), __vendNode('option', { value: \"duration\",}, \"Shortest flight\" )))), __vendNode('div', { style: {display:\"flex\",flexDirection:\"column\",gap:\"8px\"},}, filtered.map((f,i)=>__vendNode('div', { key: i, style: {display:\"flex\",justifyContent:\"space-between\",alignItems:\"center\",padding:\"12px 14px\",borderRadius:\"16px\",background:\"#f8fafc\",border:\"1px solid #e2e8f0\"},}, __vendNode('div', { style: {fontSize:\"14px\"},}, __vendNode('div', { style: {fontWeight:600,color:\"#102a43\"},}, _nullishCoalesce(f.airline, () => (\"Airline\")), \" · \"  , fmtDur(f.duration)), __vendNode('div', { style: {fontSize:\"13px\",color:\"#486581\",marginTop:\"2px\"},}, _nullishCoalesce(f.departure, () => (\"--\")), \" · \"  , f.stops===0?\"Nonstop\":(_nullishCoalesce(f.stops, () => (\"?\")))+\" stops\")), __vendNode('div', { style: {fontSize:\"16px\",fontWeight:700,color:\"#0b57d0\"},}, typeof f.price===\"number\"?\"$\"+f.price:\"--\")))))}",
+      "data": [
+        {
+          "price": 49,
+          "duration": 89,
+          "departure": "2027-01-15 14:59",
+          "airline": "Frontier",
+          "stops": 0
+        },
+        {
+          "price": 49,
+          "duration": 92,
+          "departure": "2027-01-15 18:27",
+          "airline": "Frontier",
+          "stops": 0
+        },
+        {
+          "price": 99,
+          "duration": 91,
+          "departure": "2027-01-15 16:59",
+          "airline": "Delta",
+          "stops": 0
+        },
+        {
+          "price": 99,
+          "duration": 88,
+          "departure": "2027-01-15 06:19",
+          "airline": "Alaska",
+          "stops": 0
+        },
+        {
+          "price": 99,
+          "duration": 85,
+          "departure": "2027-01-15 06:45",
+          "airline": "Southwest",
+          "stops": 0
+        },
+        {
+          "price": 99,
+          "duration": 99,
+          "departure": "2027-01-15 07:00",
+          "airline": "American",
+          "stops": 0
+        },
+        {
+          "price": 99,
+          "duration": 100,
+          "departure": "2027-01-15 07:00",
+          "airline": "United",
+          "stops": 0
+        },
+        {
+          "price": 99,
+          "duration": 100,
+          "departure": "2027-01-15 08:00",
+          "airline": "American",
+          "stops": 0
+        },
+        {
+          "price": 99,
+          "duration": 89,
+          "departure": "2027-01-15 09:59",
+          "airline": "Delta",
+          "stops": 0
+        },
+        {
+          "price": 99,
+          "duration": 95,
+          "departure": "2027-01-15 11:30",
+          "airline": "Southwest",
+          "stops": 0
+        },
+        {
+          "price": 99,
+          "duration": 90,
+          "departure": "2027-01-15 20:40",
+          "airline": "Southwest",
+          "stops": 0
+        },
+        {
+          "price": 99,
+          "duration": 91,
+          "departure": "2027-01-15 21:25",
+          "airline": "United",
+          "stops": 0
+        },
+        {
+          "price": 99,
+          "duration": 91,
+          "departure": "2027-01-15 22:50",
+          "airline": "United",
+          "stops": 0
+        },
+        {
+          "price": 109,
+          "duration": 90,
+          "departure": "2027-01-15 10:27",
+          "airline": "Alaska",
+          "stops": 0
+        },
+        {
+          "price": 109,
+          "duration": 94,
+          "departure": "2027-01-15 19:51",
+          "airline": "United",
+          "stops": 0
+        },
+        {
+          "price": 109,
+          "duration": 98,
+          "departure": "2027-01-15 21:03",
+          "airline": "Alaska",
+          "stops": 0
+        },
+        {
+          "price": 119,
+          "duration": 90,
+          "departure": "2027-01-15 10:00",
+          "airline": "Southwest",
+          "stops": 0
+        },
+        {
+          "price": 119,
+          "duration": 86,
+          "departure": "2027-01-15 14:00",
+          "airline": "Delta",
+          "stops": 0
+        },
+        {
+          "price": 119,
+          "duration": 90,
+          "departure": "2027-01-15 15:15",
+          "airline": "Southwest",
+          "stops": 0
+        },
+        {
+          "price": 119,
+          "duration": 90,
+          "departure": "2027-01-15 17:35",
+          "airline": "Southwest",
+          "stops": 0
+        },
+        {
+          "price": 134,
+          "duration": 96,
+          "departure": "2027-01-15 08:40",
+          "airline": "Alaska",
+          "stops": 0
+        },
+        {
+          "price": 134,
+          "duration": 102,
+          "departure": "2027-01-15 10:03",
+          "airline": "American",
+          "stops": 0
+        },
+        {
+          "price": 134,
+          "duration": 102,
+          "departure": "2027-01-15 11:47",
+          "airline": "American",
+          "stops": 0
+        },
+        {
+          "price": 134,
+          "duration": 87,
+          "departure": "2027-01-15 13:14",
+          "airline": "Alaska",
+          "stops": 0
+        },
+        {
+          "price": 134,
+          "duration": 101,
+          "departure": "2027-01-15 14:05",
+          "airline": "American",
+          "stops": 0
+        },
+        {
+          "price": 134,
+          "duration": 101,
+          "departure": "2027-01-15 16:05",
+          "airline": "American",
+          "stops": 0
+        },
+        {
+          "price": 160,
+          "duration": 94,
+          "departure": "2027-01-15 13:50",
+          "airline": "United",
+          "stops": 0
+        },
+        {
+          "price": 160,
+          "duration": 95,
+          "departure": "2027-01-15 19:09",
+          "airline": "United",
+          "stops": 0
+        },
+        {
+          "price": 164,
+          "duration": 87,
+          "departure": "2027-01-15 15:58",
+          "airline": "Alaska",
+          "stops": 0
+        },
+        {
+          "price": 177,
+          "duration": 100,
+          "departure": "2027-01-15 06:00",
+          "airline": "United",
+          "stops": 0
+        },
+        {
+          "price": 177,
+          "duration": 100,
+          "departure": "2027-01-15 10:15",
+          "airline": "United",
+          "stops": 0
+        },
+        {
+          "price": 177,
+          "duration": 94,
+          "departure": "2027-01-15 12:20",
+          "airline": "United",
+          "stops": 0
+        },
+        {
+          "price": 177,
+          "duration": 94,
+          "departure": "2027-01-15 17:42",
+          "airline": "United",
+          "stops": 0
+        },
+        {
+          "price": 177,
+          "duration": 91,
+          "departure": "2027-01-15 11:58",
+          "airline": "Delta",
+          "stops": 0
+        },
+        {
+          "price": 184,
+          "duration": 90,
+          "departure": "2027-01-15 18:08",
+          "airline": "Alaska",
+          "stops": 0
+        },
+        {
+          "price": 186,
+          "duration": 94,
+          "departure": "2027-01-15 16:25",
+          "airline": "United",
+          "stops": 0
+        },
+        {
+          "price": 224,
+          "duration": 100,
+          "departure": "2027-01-15 19:05",
+          "airline": "American",
+          "stops": 0
+        },
+        {
+          "price": 249,
+          "duration": 90,
+          "departure": "2027-01-15 07:00",
+          "airline": "Delta",
+          "stops": 0
+        },
+        {
+          "price": 254,
+          "duration": 99,
+          "departure": "2027-01-15 08:51",
+          "airline": "United",
+          "stops": 0
+        },
+        {
+          "price": 319,
+          "duration": 88,
+          "departure": "2027-01-15 18:34",
+          "airline": "Delta",
+          "stops": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Data",
+  "prompt": "Show Seattle population in 2022 from the US Census, with a percentage calculator.",
+  "trace": {
+    "count": 20,
+    "candidates": [
+      {
+        "name": "censusdata.xyz/query",
+        "price": 0.01
+      }
+    ],
+    "selected": "censusdata.xyz/query",
+    "reason": "world cities country population data"
+  },
+  "charges": [
+    {
+      "tool": "censusdata.xyz/query",
+      "cost": 0.01
+    },
+    {
+      "tool": "Gemini · retry",
+      "cost": 0.00015
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "Studio",
+      "code": " function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } }function App({state,set,data}){const rec=(data&&data.raw_data&&data.raw_data[0])||{};const baseRaw=rec.DP05_0001E;const hasBase=typeof baseRaw===\"number\"&&!Number.isNaN(baseRaw);const manualVal=Number(state.manualPop);const basePop=hasBase?baseRaw:(manualVal>0?manualVal:0);const pctRaw=_nullishCoalesce(state.pct, () => (10));const pct=Number(pctRaw);const validPct=!Number.isNaN(pct);const mode=_nullishCoalesce(state.mode, () => (\"ofBase\"));const calcVal=!validPct?0:mode===\"ofBase\"?(basePop*pct)/100:mode===\"add\"?basePop*(1+pct/100):basePop*(1-pct/100);const fmt=(v)=>Number.isFinite(v)?Math.round(v).toLocaleString(\"en-US\"):\"0\";const geo=_nullishCoalesce(rec.geography_name, () => (\"Seattle city, Washington\"));const yr=_nullishCoalesce(rec.year, () => (2022));const presets=[5,10,25,50];return __vendNode('div', { style: {fontFamily:\"system-ui,-apple-system,sans-serif\",color:\"#0f172a\",width:\"100%\"},}, __vendNode('div', { style: {background:\"#eff6ff\",border:\"1px solid #bfdbfe\",borderRadius:16,padding:16},}, __vendNode('div', { style: {display:\"flex\",justifyContent:\"space-between\",alignItems:\"center\",gap:8,flexWrap:\"wrap\"},}, __vendNode('span', { style: {fontSize:14,fontWeight:600,color:\"#1d4ed8\"},}, geo, \" (\" , yr, \")\"), __vendNode('svg', { width: \"24\", height: \"24\", viewBox: \"0 0 24 24\"   ,}, __vendNode('rect', { x: \"3\", y: \"10\", width: \"5\", height: \"11\", rx: \"1\", fill: \"#2563eb\",}), __vendNode('rect', { x: \"10\", y: \"5\", width: \"5\", height: \"16\", rx: \"1\", fill: \"#1d4ed8\",}), __vendNode('rect', { x: \"17\", y: \"13\", width: \"4\", height: \"8\", rx: \"1\", fill: \"#60a5fa\",}))), __vendNode('div', { style: {fontSize:28,fontWeight:700,lineHeight:1.2,marginTop:8,color:\"#0f172a\"},}, fmt(basePop)), __vendNode('div', { style: {fontSize:14,color:\"#334155\",marginTop:4},}, _nullishCoalesce(rec.DP05_0001E_label, () => (\"Total population (ACS 5-Year)\"))), !hasBase&&__vendNode('div', { style: {marginTop:10,background:\"#fef2f2\",border:\"1px solid #fecaca\",borderRadius:12,padding:10},}, __vendNode('div', { style: {fontSize:14,color:\"#991b1b\",marginBottom:6},}, \"Population value missing in data. Enter count:\"      ), __vendNode('input', { type: \"number\", value: _nullishCoalesce(state.manualPop, () => (\"\")), onChange: (e)=>set({manualPop:e.target.value}), style: {fontSize:15,padding:\"6px 10px\",borderRadius:10,border:\"1px solid #cbd5e1\",width:\"100%\",boxSizing:\"border-box\",background:\"#fff\",color:\"#0f172a\"},}))), __vendNode('div', { style: {marginTop:12,background:\"#f8fafc\",border:\"1px solid #e2e8f0\",borderRadius:16,padding:16},}, __vendNode('div', { style: {fontSize:15,fontWeight:600,marginBottom:10},}, \"Percentage Calculator\" ), __vendNode('div', { style: {display:\"flex\",gap:8,flexWrap:\"wrap\",marginBottom:12},}, presets.map((p)=>__vendNode('button', { key: p, type: \"button\", onClick: ()=>set({pct:p}), style: {fontSize:14,fontWeight:600,padding:\"6px 12px\",borderRadius:12,border:pct===p?\"1px solid #1d4ed8\":\"1px solid #cbd5e1\",background:pct===p?\"#1d4ed8\":\"#ffffff\",color:pct===p?\"#ffffff\":\"#0f172a\",cursor:\"pointer\"},}, p, \"%\"))), __vendNode('div', { style: {display:\"flex\",gap:10,flexWrap:\"wrap\",alignItems:\"center\"},}, __vendNode('label', { style: {fontSize:14,fontWeight:500,flex:\"1 1 110px\"},}, \"Percent (%)\" , __vendNode('input', { type: \"number\", value: pctRaw, onChange: (e)=>set({pct:e.target.value}), style: {display:\"block\",marginTop:4,width:\"100%\",boxSizing:\"border-box\",fontSize:15,padding:\"8px 10px\",borderRadius:12,border:\"1px solid #cbd5e1\",background:\"#fff\",color:\"#0f172a\"},})), __vendNode('label', { style: {fontSize:14,fontWeight:500,flex:\"1 1 150px\"},}, \"Calculation\", __vendNode('select', { value: mode, onChange: (e)=>set({mode:e.target.value}), style: {display:\"block\",marginTop:4,width:\"100%\",boxSizing:\"border-box\",fontSize:15,padding:\"8px 10px\",borderRadius:12,border:\"1px solid #cbd5e1\",background:\"#fff\",color:\"#0f172a\"},}, __vendNode('option', { value: \"ofBase\",}, \"% of population\"  ), __vendNode('option', { value: \"add\",}, \"Population + %\"  ), __vendNode('option', { value: \"sub\",}, \"Population - %\"  )))), __vendNode('div', { style: {marginTop:14,background:\"#eff6ff\",borderRadius:14,padding:14},}, __vendNode('div', { style: {fontSize:14,color:\"#1e40af\",fontWeight:500},}, mode===\"ofBase\"?`${validPct?pct:0}% of ${fmt(basePop)}`:mode===\"add\"?`${fmt(basePop)} + ${validPct?pct:0}%`:`${fmt(basePop)} - ${validPct?pct:0}%`), __vendNode('div', { style: {fontSize:28,fontWeight:700,color:\"#1d4ed8\",marginTop:4},}, fmt(calcVal)))))}",
+      "data": {
+        "success": true,
+        "error_details": null,
+        "query": "What was the population of Seattle, WA in 2022?",
+        "summary": "According to the 2022 American Community Survey (ACS) 5-Year estimates, the total population of Seattle, Washington was 734,603.",
+        "raw_data": [
+          {
+            "geography_name": "Seattle city, Washington",
+            "DP05_0001E": 734603,
+            "DP05_0001E_label": "Total population (Sex And Age) [Raw Count]",
+            "year": 2022
+          }
+        ]
+      }
+    }
+  ],
+  "date": "2026-12-21",
+  "mode": "replay"
+}

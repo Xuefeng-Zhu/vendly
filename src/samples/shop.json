@@ -1,0 +1,225 @@
+{
+  "mode": "replay",
+  "title": "E-commerce",
+  "prompt": "Find wireless headphones on Amazon and filter by price.",
+  "charges": [
+    {
+      "tool": "litescrape/amazon/search",
+      "cost": 0.00015
+    },
+    {
+      "tool": "Gemini · design",
+      "cost": 0.00015
+    }
+  ],
+  "trace": {
+    "count": 20,
+    "candidates": [
+      {
+        "name": "litescrape/amazon/search",
+        "price": 0.00015
+      }
+    ],
+    "selected": "litescrape/amazon/search",
+    "reason": "ecommerce Amazon product search headphones"
+  },
+  "date": "2026-12-21",
+  "blocks": [
+    {
+      "kind": "Studio",
+      "code": " function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }function App({state,set,data}){const minP=_nullishCoalesce(state.minP, () => (0));const maxP=_nullishCoalesce(state.maxP, () => (3500));const onlyOrg=_nullishCoalesce(state.onlyOrg, () => (false));const prices=_nullishCoalesce(state.prices, () => (Object.fromEntries(data.organic_results.filter(r=>r.price?.startsWith('ZAR')).map(r=>[r.asin,Number(r.price.slice(3).replaceAll(',','').trim())]))));const raw=Array.isArray(_optionalChain([data, 'optionalAccess', _ => _.organic_results]))?data.organic_results:[];const items=raw.map(r=>{const p=prices[r.asin];return{...r,price:typeof p===\"number\"?p:null};});const missingCount=items.filter(i=>i.price===null).length;const filtered=items.filter(i=>{if(onlyOrg&&i.sponsored)return false;if(i.price===null && (minP!==0 || maxP!==3500))return false;if(i.price!==null&&(i.price<minP||i.price>maxP))return false;return true;});const acc=\"#2563eb\";const bg=\"#eff6ff\";const ink=\"#0f172a\";return __vendNode('div', { style: {width:\"100%\",fontFamily:\"system-ui,sans-serif\",color:ink},}, __vendNode('div', { style: {background:bg,borderRadius:\"16px\",padding:\"16px\",border:\"1px solid #bfdbfe\"},}, __vendNode('div', { style: {fontSize:\"14px\",color:\"#1e40af\",fontWeight:600},}, \"Headphones · ZAR\" ), __vendNode('div', { style: {fontSize:\"28px\",fontWeight:700,lineHeight:1.2,marginTop:\"4px\"},}, filtered.length, \" / \"  , items.length), __vendNode('div', { style: {fontSize:\"14px\",color:\"#334155\",marginTop:\"4px\"},}, \"Price filter: ZAR \"  , minP, \" to ZAR \"  , maxP, missingCount>0?\" (\"+missingCount+\" missing price in data)\":\"\")), __vendNode('div', { style: {marginTop:\"12px\",display:\"grid\",gap:\"10px\"},}, __vendNode('div', { style: {display:\"flex\",gap:\"8px\"},}, __vendNode('label', { style: {flex:1,fontSize:\"14px\",fontWeight:600},}, \"Min (ZAR )\" , __vendNode('input', { type: \"number\", value: minP, onChange: e=>set({minP:Number(e.target.value||0)}), style: {width:\"100%\",marginTop:\"4px\",padding:\"8px 10px\",borderRadius:\"12px\",border:\"1px solid #cbd5e1\",fontSize:\"15px\",boxSizing:\"border-box\"},})), __vendNode('label', { style: {flex:1,fontSize:\"14px\",fontWeight:600},}, \"Max (ZAR )\" , __vendNode('input', { type: \"number\", value: maxP, onChange: e=>set({maxP:Number(e.target.value||0)}), style: {width:\"100%\",marginTop:\"4px\",padding:\"8px 10px\",borderRadius:\"12px\",border:\"1px solid #cbd5e1\",fontSize:\"15px\",boxSizing:\"border-box\"},}))), __vendNode('div', { style: {display:\"flex\",gap:\"8px\",flexWrap:\"wrap\"},}, __vendNode('button', { onClick: ()=>set({minP:0,maxP:500}), style: {padding:\"7px 12px\",borderRadius:\"12px\",border:\"1px solid \"+acc,background:maxP===500&&minP===0?acc:\"#fff\",color:maxP===500&&minP===0?\"#fff\":acc,fontSize:\"14px\",fontWeight:600,cursor:\"pointer\"},}, \"Up to ZAR 500\" ), __vendNode('button', { onClick: ()=>set({minP:500,maxP:1500}), style: {padding:\"7px 12px\",borderRadius:\"12px\",border:\"1px solid \"+acc,background:minP===500&&maxP===1500?acc:\"#fff\",color:minP===500&&maxP===1500?\"#fff\":acc,fontSize:\"14px\",fontWeight:600,cursor:\"pointer\"},}, \"ZAR 500 - ZAR 1500\"  ), __vendNode('button', { onClick: ()=>set({minP:0,maxP:3500,onlyOrg:false}), style: {padding:\"7px 12px\",borderRadius:\"12px\",border:\"1px solid #cbd5e1\",background:\"#fff\",color:ink,fontSize:\"14px\",fontWeight:600,cursor:\"pointer\"},}, \"All\")), __vendNode('label', { style: {display:\"flex\",alignItems:\"center\",gap:\"8px\",fontSize:\"14px\"},}, __vendNode('input', { type: \"checkbox\", checked: onlyOrg, onChange: e=>set({onlyOrg:e.target.checked}),}), \"Hide sponsored items\"  )), __vendNode('div', { style: {marginTop:\"12px\",display:\"grid\",gap:\"10px\"},}, filtered.map(it=>__vendNode('div', { key: it.asin, style: {border:\"1px solid #e2e8f0\",borderRadius:\"16px\",padding:\"14px\",background:\"#fff\"},}, __vendNode('div', { style: {fontSize:\"15px\",fontWeight:600,lineHeight:1.35},}, it.title), __vendNode('div', { style: {fontSize:\"14px\",color:\"#475569\",marginTop:\"4px\"},}, it.rating||\"No rating\", \" · ASIN \"   , it.asin), __vendNode('div', { style: {display:\"flex\",alignItems:\"center\",gap:\"8px\",marginTop:\"10px\"},}, __vendNode('span', { style: {fontSize:\"14px\",fontWeight:600},}, \"Price (ZAR ):\" ), __vendNode('input', { type: \"number\", value: _nullishCoalesce(it.price, () => (\"\")), placeholder: \"Enter price\" , onChange: e=>{const v=e.target.value;const next={...prices};if(v===\"\"){delete next[it.asin];}else{next[it.asin]=Number(v);}set({prices:next});}, style: {width:\"110px\",padding:\"6px 8px\",borderRadius:\"10px\",border:\"1px solid #cbd5e1\",fontSize:\"14px\"},}), __vendNode('span', { style: {fontSize:\"14px\",color:it.price===null?\"#b45309\":\"#0f172a\",fontWeight:600},}, it.price!==null?\"ZAR \"+it.price:\"Unknown\"))))))}",
+      "data": {
+        "search_parameters": {
+          "amazon_domain": "amazon.com",
+          "k": "wireless headphones",
+          "s": "relevanceblender",
+          "dc": false,
+          "page": 1
+        },
+        "search_information": {
+          "query_displayed": "wireless headphones",
+          "page": 1,
+          "summary": null
+        },
+        "organic_results": [
+          {
+            "position": 1,
+            "asin": "B0HFB8N519",
+            "title": "Sony WH-1000XM4C (M4 2nd Gen) Wireless Noise Cancelling Headphones, Black",
+            "link": "https://www.amazon.com/dp/B0HFB8N519",
+            "rating": "4.5 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 2,
+            "asin": "B0BS1QCFHX",
+            "title": "Sony WH-CH720N Wireless Noise Cancelling Over-Ear Headphones, Black",
+            "link": "https://www.amazon.com/dp/B0BS1QCFHX",
+            "rating": "4.3 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 3,
+            "asin": "B0HFB6FS8K",
+            "title": "Sony WH-CH730N Wireless Noise Cancelling Over-Ear Headphones, Black",
+            "link": "https://www.amazon.com/dp/B0HFB6FS8K",
+            "rating": "4.3 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 4,
+            "asin": "B094NC89P9",
+            "title": "R10 Kids Headphones Over-Ear with Microphone, Lightweight Folding Stereo Bass Headset with 1.5M No-Tangle Cord, Portable Wired Headphones for Smartphone Tablet Computer MP3 / 4 (Black)",
+            "link": "https://www.amazon.com/dp/B094NC89P9",
+            "price": "ZAR 250.13",
+            "rating": "4.5 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 5,
+            "asin": "B085899TQ9",
+            "title": "Philips Over Ear Wired Stereo Headphones for Podcasts, Studio Monitoring and Recording Headset for Computer, Keyboard and Guitar with 6.3 mm (1/4\") Add On Adapter",
+            "link": "https://www.amazon.com/dp/B085899TQ9",
+            "price": "ZAR 446.79",
+            "rating": "4.1 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 6,
+            "asin": "B07CKRZ42S",
+            "title": "Gaming Headset for Xbox One, PS4, PS5, Nintendo Switch, Bass Surround and Noise Cancelling 3.5mm Over Ear Headphones with Mic for Laptop PC Smartphones, Pink",
+            "link": "https://www.amazon.com/dp/B07CKRZ42S",
+            "price": "ZAR 355.61",
+            "rating": "4.3 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 7,
+            "asin": "B07Z8HQZ1R",
+            "title": "Puro Sound Labs - Kids Headphones, Volume-Limiting 85dB, PuroBasic, Green",
+            "link": "https://www.amazon.com/dp/B07Z8HQZ1R",
+            "price": "ZAR 440.71",
+            "rating": "4.2 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 8,
+            "asin": "B08J9MVB6W",
+            "title": "Sennheiser HD 560S Open-Back Over-Ear Wired Audiophile Headphones",
+            "link": "https://www.amazon.com/dp/B08J9MVB6W",
+            "price": "ZAR 3,218.02",
+            "rating": "4.5 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 9,
+            "asin": "B0GXW9C8QC",
+            "title": "Bose QuietComfort Headphones (2nd Gen) - Wireless Headphones, Active Over Ear Noise Cancelling and Mic, Immersive Audio, USB-C Charging and Lossless, Up to 24 Hours of Play time, Black",
+            "link": "https://www.amazon.com/dp/B0GXW9C8QC",
+            "rating": "4.6 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 10,
+            "asin": "B0FDKR293G",
+            "title": "Bose QuietComfort Ultra Bluetooth Headphones (2nd Gen), Wireless Headphones with Spatial Audio, Over Ear Noise Cancelling with Mic, Up to 30 Hours of Play time, Black",
+            "link": "https://www.amazon.com/dp/B0FDKR293G",
+            "rating": "4.2 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 11,
+            "asin": "B0F3PQHWTZ",
+            "title": "Sony WH-1000XM6 The Best Noise Cancelling Wireless Headphones, Black",
+            "link": "https://www.amazon.com/dp/B0F3PQHWTZ",
+            "rating": "4.1 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 12,
+            "asin": "B0D3J85SX4",
+            "title": "Beats Solo Buds True Wireless Earbuds, 18H Battery - Matte Black",
+            "link": "https://www.amazon.com/dp/B0D3J85SX4",
+            "rating": "4.2 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 13,
+            "asin": "B0GXW4L6TX",
+            "title": "Bose QuietComfort Headphones (2nd Gen) - Wireless Headphones, Active Over Ear Noise Cancelling and Mic, Immersive Audio, USB-C Charging and Lossless, Up to 24 Hours of Play time, Dewdrop Mint",
+            "link": "https://www.amazon.com/dp/B0GXW4L6TX",
+            "rating": "4.6 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 14,
+            "asin": "B0GXWFVKT5",
+            "title": "Bose QuietComfort Headphones (2nd Gen) - Wireless Headphones, Active Over Ear Noise Cancelling and Mic, Immersive Audio, USB-C Charging and Lossless Audio, Up to 24h of Play time, Eucalyptus Green",
+            "link": "https://www.amazon.com/dp/B0GXWFVKT5",
+            "rating": "4.6 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 15,
+            "asin": "B0CTB8GKM2",
+            "title": "JBL Tune 770NC - Wireless Over-Ear Headphones - White",
+            "link": "https://www.amazon.com/dp/B0CTB8GKM2",
+            "rating": "4.5 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 16,
+            "asin": "B0D8BZDPXB",
+            "title": "Bose QuietComfort Earbuds - True Wireless Bluetooth Earbuds with Active Noise Cancellation and Mic, USB-C Charging, IPX4 Rating, Up to 8.5 Hours of Playtime, Black",
+            "link": "https://www.amazon.com/dp/B0D8BZDPXB",
+            "rating": "3.9 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 17,
+            "asin": "B0CFSKN2LW",
+            "title": "Sony WH-CH520 Wireless Bluetooth On-Ear Headphones with Microphone, Up to 50 Hours Battery Life with Quick Charge Function, Includes USB-C Charging Cable - Black - International Version (No Warranty)",
+            "link": "https://www.amazon.com/dp/B0CFSKN2LW",
+            "rating": "4.5 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 18,
+            "asin": "B0GXWHFTD5",
+            "title": "Bose QuietComfort Headphones (2nd Gen) - Wireless Headphones, Active Over Ear Noise Cancelling and Mic, Immersive Audio, USB-C Charging and Lossless, Up to 24 Hours of Play time, Rosewood Mauve",
+            "link": "https://www.amazon.com/dp/B0GXWHFTD5",
+            "rating": "4.6 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 19,
+            "asin": "B0D4Z66TJ5",
+            "title": "PHILIPS H6509 Wireless Headphones, Over-Ear Bluetooth 5.3 Headphones with Noise Canceling Pro, Dynamic Bass, 70H Battery Life, Fast Charging, Soft Ear Cups, Multipoint Connectivity, App Control",
+            "link": "https://www.amazon.com/dp/B0D4Z66TJ5",
+            "price": "ZAR 1,266.90",
+            "rating": "4.4 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 20,
+            "asin": "B0FDKQ2FG6",
+            "title": "Bose QuietComfort Ultra Bluetooth Headphones (2nd Gen), Wireless Headphones with Spatial Audio, Over Ear Noise Cancelling with Mic, Up to 30 Hours of Play time, Driftwood Sand - Limited Edition",
+            "link": "https://www.amazon.com/dp/B0FDKQ2FG6",
+            "rating": "4.2 out of 5 stars",
+            "sponsored": false
+          },
+          {
+            "position": 21,
+            "asin": "B0HL8G7JTH",
+            "title": "Bone Conduction Headphones, IPX8 Waterproof Open-Ear Bluetooth 6.0 Wireless Sports Headphones, 24g Lightweight Design, Up to 13 Hours of Playtime for Running and Cycling",
+            "link": "https://www.amazon.com/dp/B0HL8G7JTH",
+            "rating": "4.9 out of 5 stars",
+            "sponsored": false
+          }
+        ],
+        "product_ads": [],
+        "billed": true
+      }
+    }
+  ]
+}

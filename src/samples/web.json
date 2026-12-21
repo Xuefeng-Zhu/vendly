@@ -1,0 +1,40 @@
+{
+  "title": "Web Tools",
+  "prompt": "Turn https://example.com/ into a markdown reader with a word counter.",
+  "trace": {
+    "count": 20,
+    "candidates": [
+      {
+        "name": "mrscraper/scrape/markdown",
+        "price": 0.001
+      }
+    ],
+    "selected": "mrscraper/scrape/markdown",
+    "reason": "convert public web page to markdown"
+  },
+  "charges": [
+    {
+      "tool": "mrscraper/scrape/markdown",
+      "cost": 0.001
+    },
+    {
+      "tool": "Gemini · design",
+      "cost": 0.00015
+    },
+    {
+      "tool": "Gemini · retry",
+      "cost": 0.00015
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "Studio",
+      "code": " function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }function App({state,set,data}){const fallback=\"This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring pur\";const raw=_nullishCoalesce(_nullishCoalesce(state.md, () => (_optionalChain([data, 'optionalAccess', _ => _.markdown]))), () => (fallback));const wpm=_nullishCoalesce(state.wpm, () => (200));const showRaw=_nullishCoalesce(state.raw, () => (false));const clean=raw.replace(/[#>*_`~\\-\\[\\]()!]/g,\" \").trim();const words=clean?clean.split(/\\s+/).length:0;const chars=raw.length;const lines=raw?raw.split(/\\r?\\n/).length:0;const mins=Math.max(1,Math.ceil(words/wpm));const linesArr=raw.split(/\\r?\\n/);return __vendNode('div', { style: {width:\"100%\",background:\"#eef2ff\",color:\"#0f172a\",borderRadius:\"16px\",overflow:\"hidden\",fontFamily:\"system-ui,sans-serif\"},}, __vendNode('div', { style: {background:\"#3730a3\",color:\"#ffffff\",padding:\"16px\"},}, __vendNode('div', { style: {display:\"flex\",alignItems:\"center\",justifyContent:\"space-between\",gap:\"12px\"},}, __vendNode('div', { style: {display:\"flex\",alignItems:\"center\",gap:\"10px\"},}, __vendNode('svg', { viewBox: \"0 0 24 24\"   , width: \"24\", height: \"24\",}, __vendNode('rect', { x: \"2\", y: \"4\", width: \"20\", height: \"16\", rx: \"3\", fill: \"#818cf8\",}), __vendNode('path', { d: \"M6 16V8l3 4 3-4v8M16 8v8M13.5 13.5L16 16l2.5-2.5\"      , stroke: \"#ffffff\", strokeWidth: \"2\", fill: \"none\", strokeLinecap: \"round\", strokeLinejoin: \"round\",})), __vendNode('span', { style: {fontSize:\"14px\",fontWeight:600,letterSpacing:\"0.04em\"},}, \"example.com\")), __vendNode('span', { style: {fontSize:\"14px\",color:\"#c7d2fe\"},}, \"~\", mins, \" min read\"  )), __vendNode('div', { style: {display:\"flex\",gap:\"20px\",marginTop:\"12px\"},}, __vendNode('div', null, __vendNode('div', { style: {fontSize:\"28px\",fontWeight:700,lineHeight:1.1},}, words), __vendNode('div', { style: {fontSize:\"14px\",color:\"#c7d2fe\"},}, \"Words\")), __vendNode('div', null, __vendNode('div', { style: {fontSize:\"28px\",fontWeight:700,lineHeight:1.1},}, chars), __vendNode('div', { style: {fontSize:\"14px\",color:\"#c7d2fe\"},}, \"Chars\")), __vendNode('div', null, __vendNode('div', { style: {fontSize:\"28px\",fontWeight:700,lineHeight:1.1},}, lines), __vendNode('div', { style: {fontSize:\"14px\",color:\"#c7d2fe\"},}, \"Lines\")))), __vendNode('div', { style: {padding:\"16px\",display:\"flex\",flexDirection:\"column\",gap:\"12px\"},}, __vendNode('div', { style: {display:\"flex\",gap:\"8px\",flexWrap:\"wrap\"},}, __vendNode('button', { onClick: ()=>set({raw:!showRaw}), style: {background:showRaw?\"#4338ca\":\"#ffffff\",color:showRaw?\"#ffffff\":\"#3730a3\",border:\"1px solid #c7d2fe\",borderRadius:\"16px\",padding:\"8px 14px\",fontSize:\"14px\",fontWeight:600,cursor:\"pointer\"},}, showRaw?\"Rendered View\":\"Source View\"), __vendNode('button', { onClick: ()=>set({md:fallback}), style: {background:\"#ffffff\",color:\"#3730a3\",border:\"1px solid #c7d2fe\",borderRadius:\"16px\",padding:\"8px 14px\",fontSize:\"14px\",fontWeight:600,cursor:\"pointer\"},}, \"Example Text\" ), __vendNode('button', { onClick: ()=>set({md:\"\"}), style: {background:\"#ffffff\",color:\"#3730a3\",border:\"1px solid #c7d2fe\",borderRadius:\"16px\",padding:\"8px 14px\",fontSize:\"14px\",fontWeight:600,cursor:\"pointer\"},}, \"Clear\")), __vendNode('div', { style: {background:\"#ffffff\",borderRadius:\"16px\",padding:\"14px\",border:\"1px solid #c7d2fe\",fontSize:\"15px\",lineHeight:1.6},}, showRaw?__vendNode('pre', { style: {margin:0,whiteSpace:\"pre-wrap\",fontSize:\"14px\",fontFamily:\"monospace\"},}, raw):words===0?__vendNode('p', { style: {margin:0,color:\"#475569\",fontSize:\"14px\"},}, \"No markdown content provided. Type or paste markdown below to count words.\"           ):linesArr.map((ln,i)=>{const t=ln.trim();if(!t)return __vendNode('div', { key: i, style: {height:\"10px\"},});if(t.startsWith(\"### \"))return __vendNode('h3', { key: i, style: {margin:\"6px 0\",fontSize:\"16px\",color:\"#3730a3\"},}, t.slice(4));if(t.startsWith(\"## \"))return __vendNode('h2', { key: i, style: {margin:\"8px 0\",fontSize:\"18px\",color:\"#3730a3\"},}, t.slice(3));if(t.startsWith(\"# \"))return __vendNode('h1', { key: i, style: {margin:\"8px 0\",fontSize:\"20px\",color:\"#3730a3\"},}, t.slice(2));if(t.startsWith(\"- \")||t.startsWith(\"* \"))return __vendNode('li', { key: i, style: {marginLeft:\"18px\",fontSize:\"15px\"},}, t.slice(2));return __vendNode('p', { key: i, style: {margin:\"4px 0\",fontSize:\"15px\"},}, ln);})), __vendNode('div', { style: {display:\"flex\",flexDirection:\"column\",gap:\"6px\"},}, __vendNode('label', { style: {fontSize:\"14px\",fontWeight:600},}, \"Markdown Input\" ), __vendNode('textarea', { value: raw, onChange: e=>set({md:e.target.value}), rows: 4, style: {width:\"100%\",boxSizing:\"border-box\",background:\"#ffffff\",color:\"#0f172a\",border:\"1px solid #c7d2fe\",borderRadius:\"16px\",padding:\"12px\",fontSize:\"15px\",lineHeight:1.5,resize:\"vertical\"},})), __vendNode('div', { style: {display:\"flex\",alignItems:\"center\",justifyContent:\"space-between\",gap:\"12px\"},}, __vendNode('label', { htmlFor: \"wpm-sel\", style: {fontSize:\"14px\",fontWeight:600},}, \"Reading Pace\" ), __vendNode('select', { id: \"wpm-sel\", value: wpm, onChange: e=>set({wpm:Number(e.target.value)}), style: {background:\"#ffffff\",color:\"#0f172a\",border:\"1px solid #c7d2fe\",borderRadius:\"16px\",padding:\"8px 12px\",fontSize:\"14px\"},}, __vendNode('option', { value: 150,}, \"150 wpm\" ), __vendNode('option', { value: 200,}, \"200 wpm\" ), __vendNode('option', { value: 250,}, \"250 wpm\" )))))}",
+      "data": {
+        "markdown": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes."
+      }
+    }
+  ],
+  "date": "2026-12-21",
+  "mode": "replay"
+}

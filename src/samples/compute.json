@@ -1,0 +1,365 @@
+{
+  "mode": "replay",
+  "title": "Compute & Storage",
+  "prompt": "Build a sortable inference provider leaderboard from Artificial Analysis.",
+  "charges": [
+    {
+      "tool": "artificial-analysis/get_llm_providers_leaderboard",
+      "cost": 0.01
+    },
+    {
+      "tool": "Gemini · design",
+      "cost": 0.00015
+    }
+  ],
+  "trace": {
+    "count": 20,
+    "candidates": [
+      {
+        "name": "artificial-analysis/get_llm_providers_leaderboard",
+        "price": 0.01
+      }
+    ],
+    "selected": "artificial-analysis/get_llm_providers_leaderboard",
+    "reason": "AI model provider inference throughput latency benchmark"
+  },
+  "date": "2026-12-21",
+  "blocks": [
+    {
+      "kind": "Studio",
+      "code": " function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } }function App({state,set,data}){const sortBy=_nullishCoalesce(state.sortBy, () => (\"speed\"));const dir=_nullishCoalesce(state.dir, () => (\"desc\"));const q=(_nullishCoalesce(state.q, () => (\"\"))).toLowerCase();const raw=Array.isArray(data)?data:[];const rows=raw.map((d,i)=>{const p=d&&d.performance?d.performance:{};const sp=typeof p.outputSpeed===\"number\"?p.outputSpeed:null;const er=typeof p.endpointErrorRate===\"number\"?p.endpointErrorRate:null;const tm=typeof p.intelligenceIndexTimePerTask===\"number\"?p.intelligenceIndexTimePerTask:null;return{id:i,label:d&&d.label?String(d.label):(\"Model \"+(i+1)),provider:d&&d.provider?String(d.provider):\"Unknown\",sp,er,tm};});const filtered=rows.filter(r=>!q||r.label.toLowerCase().includes(q)||r.provider.toLowerCase().includes(q));const sorted=filtered.slice().sort((a,b)=>{const k=sortBy===\"error\"?\"er\":sortBy===\"time\"?\"tm\":\"sp\";const av=a[k];const bv=b[k];if(av===null&&bv===null)return 0;if(av===null)return 1;if(bv===null)return -1;return dir===\"asc\"?av-bv:bv-av;});const top=sorted[0]||rows[0]||null;const maxSp=rows.reduce((m,r)=>r.sp!==null&&r.sp>m?r.sp:m,1);const toggleSort=col=>{if(sortBy===col){set({dir:dir===\"asc\"?\"desc\":\"asc\"});}else{set({sortBy:col,dir:col===\"error\"?\"asc\":\"desc\"});}};return __vendNode('div', { style: {width:\"100%\",background:\"#f4f7fb\",color:\"#0f172a\",borderRadius:16,fontFamily:\"system-ui,sans-serif\"},}, __vendNode('div', { style: {background:\"linear-gradient(135deg,#1d4ed8,#2563eb)\",color:\"#ffffff\",padding:16,borderRadius:16},}, __vendNode('div', { style: {fontSize:14,opacity:0.9},}, \"Inference speed · 40 sampled endpoints\"   ), __vendNode('div', { style: {fontSize:28,fontWeight:700,lineHeight:1.15,marginTop:4},}, top&&top.sp!==null?top.sp.toFixed(1)+\" tok/s\":\"N/A\"), __vendNode('div', { style: {fontSize:14,marginTop:4,opacity:0.95},}, top?top.label+\" · \"+top.provider:\"Missing data\")), __vendNode('div', { style: {padding:12,display:\"flex\",flexDirection:\"column\",gap:10},}, __vendNode('input', { value: _nullishCoalesce(state.q, () => (\"\")), onChange: e=>set({q:e.target.value}), placeholder: \"Filter model or provider\"   , style: {width:\"100%\",boxSizing:\"border-box\",padding:\"8px 12px\",fontSize:14,borderRadius:12,border:\"1px solid #cbd5e1\",background:\"#ffffff\",color:\"#0f172a\"},}), __vendNode('div', { style: {display:\"flex\",gap:6,flexWrap:\"wrap\"},}, __vendNode('button', { onClick: ()=>toggleSort(\"speed\"), style: {padding:\"6px 10px\",fontSize:14,borderRadius:12,border:\"1px solid #2563eb\",background:sortBy===\"speed\"?\"#2563eb\":\"#ffffff\",color:sortBy===\"speed\"?\"#ffffff\":\"#1d4ed8\",fontWeight:600},}, \"Speed \" , sortBy===\"speed\"?(dir===\"desc\"?\"v\":\"^\"):\"\"), __vendNode('button', { onClick: ()=>toggleSort(\"error\"), style: {padding:\"6px 10px\",fontSize:14,borderRadius:12,border:\"1px solid #2563eb\",background:sortBy===\"error\"?\"#2563eb\":\"#ffffff\",color:sortBy===\"error\"?\"#ffffff\":\"#1d4ed8\",fontWeight:600},}, \"Error \" , sortBy===\"error\"?(dir===\"desc\"?\"v\":\"^\"):\"\"), __vendNode('button', { onClick: ()=>toggleSort(\"time\"), style: {padding:\"6px 10px\",fontSize:14,borderRadius:12,border:\"1px solid #2563eb\",background:sortBy===\"time\"?\"#2563eb\":\"#ffffff\",color:sortBy===\"time\"?\"#ffffff\":\"#1d4ed8\",fontWeight:600},}, \"Task Time \"  , sortBy===\"time\"?(dir===\"desc\"?\"v\":\"^\"):\"\")), sorted.length===0?__vendNode('div', { style: {padding:12,background:\"#ffffff\",borderRadius:12,fontSize:14},}, \"No matching providers\"  ):sorted.map((r,idx)=>{const w=r.sp!==null?Math.max(4,Math.round((r.sp/maxSp)*100)):0;return __vendNode('div', { key: r.id, style: {background:\"#ffffff\",padding:12,borderRadius:12,border:\"1px solid #e2e8f0\"},}, __vendNode('div', { style: {display:\"flex\",justifyContent:\"space-between\",gap:8,alignItems:\"baseline\"},}, __vendNode('div', { style: {fontSize:15,fontWeight:700},}, \"#\", idx+1, \" \" , r.label), __vendNode('div', { style: {fontSize:15,fontWeight:700,color:\"#1d4ed8\"},}, r.sp!==null?r.sp.toFixed(1)+\" tok/s\":\"Missing\")), __vendNode('div', { style: {fontSize:14,color:\"#475569\",marginTop:2},}, r.provider, \" · Err: \"   , r.er!==null?(r.er*100).toFixed(2)+\"%\":\"Missing\", \" · Time: \"   , r.tm!==null?r.tm.toFixed(0)+\"s\":\"Missing\"), __vendNode('div', { style: {height:6,background:\"#e2e8f0\",borderRadius:99,marginTop:8,overflow:\"hidden\"},}, __vendNode('div', { style: {width:w+\"%\",height:\"100%\",background:\"#2563eb\"},})));})));}",
+      "data": [
+        {
+          "label": "MiniMax-M4 (max)",
+          "provider": "MiniMax",
+          "performance": {
+            "outputSpeed": 81.527103199032,
+            "endpointErrorRate": 0,
+            "intelligenceIndexTimePerTask": 2139.7320677018347
+          }
+        },
+        {
+          "label": "Qwen3.5 Omni Plus",
+          "provider": "Alibaba Cloud",
+          "performance": {
+            "outputSpeed": 95.2328883951154,
+            "endpointErrorRate": 0
+          }
+        },
+        {
+          "label": "Qwen3.5 122B A10B (non-reasoning)",
+          "provider": "Alibaba Cloud",
+          "performance": {
+            "outputSpeed": 105.111599308868,
+            "endpointErrorRate": 0
+          }
+        },
+        {
+          "label": "Claude Sonnet 5.5 (medium)",
+          "provider": "Anthropic",
+          "performance": {
+            "outputSpeed": 140.883291712361,
+            "endpointErrorRate": 0,
+            "intelligenceIndexTimePerTask": 275.9330400057959
+          }
+        },
+        {
+          "label": "Apodex 1.1",
+          "provider": "Apodex",
+          "performance": {
+            "outputSpeed": 123.631474312298,
+            "endpointErrorRate": 0.007518796992481203
+          }
+        },
+        {
+          "label": "Gemini 3.5 Flash-Lite AI Studio",
+          "provider": "Google",
+          "performance": {
+            "outputSpeed": 328.70003883744,
+            "endpointErrorRate": 0
+          }
+        },
+        {
+          "label": "Gemini 4 Neon (low)",
+          "provider": "Google",
+          "performance": {
+            "outputSpeed": 123.891605637008,
+            "endpointErrorRate": 0,
+            "intelligenceIndexTimePerTask": 206.75092073639047
+          }
+        },
+        {
+          "label": "Qwen3 Omni 30B A3B",
+          "provider": "Alibaba Cloud",
+          "performance": {
+            "outputSpeed": 76.886209995997,
+            "endpointErrorRate": 0
+          }
+        },
+        {
+          "label": "Claude Fable 5.2 (medium)",
+          "provider": "Anthropic",
+          "performance": {
+            "outputSpeed": 109.286833111511,
+            "endpointErrorRate": 0,
+            "intelligenceIndexTimePerTask": 503.7847888725667
+          }
+        },
+        {
+          "label": "ERNIE 5.5 Flash Preview",
+          "provider": "Baidu",
+          "performance": {
+            "outputSpeed": 179.18300998953,
+            "endpointErrorRate": 0.1402439024390244,
+            "intelligenceIndexTimePerTask": 832.3755339145272
+          }
+        },
+        {
+          "label": "GPT-6.3 Astra (low)",
+          "provider": "OpenAI",
+          "performance": {
+            "outputSpeed": 54.2889118778191,
+            "endpointErrorRate": 0,
+            "intelligenceIndexTimePerTask": 72.26057961967447
+          }
+        },
+        {
+          "label": "GPT-6.1 Terra (non-reasoning)",
+          "provider": "OpenAI",
+          "performance": {
+            "outputSpeed": 55.9082147338251,
+            "endpointErrorRate": 0,
+            "intelligenceIndexTimePerTask": 213.47309684402944
+          }
+        },
+        {
+          "label": "Gemini 4 Carbon (medium)",
+          "provider": "Google",
+          "performance": {
+            "outputSpeed": 92.6444821899356,
+            "endpointErrorRate": 0.019736842105263157,
+            "intelligenceIndexTimePerTask": 1237.183405325197
+          }
+        },
+        {
+          "label": "Nova 2.0 Pro Preview (medium)",
+          "provider": "Amazon Bedrock",
+          "performance": {
+            "outputSpeed": 96.4071886836271,
+            "endpointErrorRate": 0.007874015748031496
+          }
+        },
+        {
+          "label": "Inkling (xhigh) (NVFP4)",
+          "provider": "Modal",
+          "performance": {
+            "outputSpeed": 126.354650852725,
+            "endpointErrorRate": 0.024
+          }
+        },
+        {
+          "label": "Qwen3.5 397B A17B",
+          "provider": "Alibaba Cloud",
+          "performance": {
+            "outputSpeed": 44.9898480787006,
+            "endpointErrorRate": 0
+          }
+        },
+        {
+          "label": "Qwen3.5 397B A17B",
+          "provider": "Parasail",
+          "performance": {
+            "outputSpeed": 79.3982901333948,
+            "endpointErrorRate": 0.05263157894736842
+          }
+        },
+        {
+          "label": "Qwen3.5 397B A17B (FP8)",
+          "provider": "DeepInfra",
+          "performance": {
+            "outputSpeed": 43.4223275904941,
+            "endpointErrorRate": 0
+          }
+        },
+        {
+          "label": "MiMo-V2.6-Flash",
+          "provider": "Xiaomi",
+          "performance": {
+            "outputSpeed": 39.4852146808586,
+            "endpointErrorRate": 0.014492753623188406
+          }
+        },
+        {
+          "label": "MiMo-V2.6-Flash",
+          "provider": "DeepInfra",
+          "performance": {
+            "outputSpeed": 75.9061186919005,
+            "endpointErrorRate": 0.04666666666666667
+          }
+        },
+        {
+          "label": "MiMo-V2.6-Flash (BF16)",
+          "provider": "GMI",
+          "performance": {
+            "outputSpeed": 0,
+            "endpointErrorRate": 1
+          }
+        },
+        {
+          "label": "MiMo-V2.6-Flash",
+          "provider": "Makora",
+          "performance": {
+            "outputSpeed": 166.153308091028,
+            "endpointErrorRate": 0
+          }
+        },
+        {
+          "label": "Mistral Small 4 (non-reasoning)",
+          "provider": "Mistral",
+          "performance": {
+            "outputSpeed": 126.98676941988,
+            "endpointErrorRate": 0
+          }
+        },
+        {
+          "label": "Solar Pro 4",
+          "provider": "Upstage",
+          "performance": {
+            "outputSpeed": 140.803245276786,
+            "endpointErrorRate": 0.007575757575757576
+          }
+        },
+        {
+          "label": "gpt-oss-20b (low)",
+          "provider": "Groq",
+          "performance": {
+            "outputSpeed": 422.826626655865,
+            "endpointErrorRate": 0.032467532467532464
+          }
+        },
+        {
+          "label": "gpt-oss-20b (low)",
+          "provider": "CoreWeave",
+          "performance": {
+            "outputSpeed": 186.124772538802,
+            "endpointErrorRate": 0.015384615384615385
+          }
+        },
+        {
+          "label": "gpt-oss-20b (low)",
+          "provider": "Amazon Bedrock",
+          "performance": {
+            "outputSpeed": 99.9631991188214,
+            "endpointErrorRate": 0.022900763358778626
+          }
+        },
+        {
+          "label": "Step 5",
+          "provider": "StepFun",
+          "performance": {
+            "outputSpeed": 152.394960875535,
+            "endpointErrorRate": 0,
+            "intelligenceIndexTimePerTask": 407.2847312312382
+          }
+        },
+        {
+          "label": "Quasar 1.2 358B (max)",
+          "provider": "Multiverse Computing",
+          "performance": {
+            "outputSpeed": 138.186262657944,
+            "endpointErrorRate": 0
+          }
+        },
+        {
+          "label": "GLM-5.3-Flash (max)",
+          "provider": "Zyphra"
+        },
+        {
+          "label": "GLM-5.3-Flash (max) (FP4)",
+          "provider": "Zyphra"
+        },
+        {
+          "label": "GLM-5.3-Flash (max)",
+          "provider": "Modal",
+          "performance": {
+            "outputSpeed": 124.098290749249,
+            "endpointErrorRate": 0,
+            "intelligenceIndexTimePerTask": 1076.6422522832336
+          }
+        },
+        {
+          "label": "GLM-5.3-Flash (max)",
+          "provider": "Z.ai",
+          "performance": {
+            "outputSpeed": 63.1499417329741,
+            "endpointErrorRate": 0.007352941176470588,
+            "intelligenceIndexTimePerTask": 2115.749588839384
+          }
+        },
+        {
+          "label": "GLM-5.3-Flash (max)",
+          "provider": "Baseten",
+          "performance": {
+            "outputSpeed": 113.268571763275,
+            "endpointErrorRate": 0,
+            "intelligenceIndexTimePerTask": 1179.581071579214
+          }
+        },
+        {
+          "label": "GLM-5.3-Flash (max)",
+          "provider": "DeepInfra",
+          "performance": {
+            "outputSpeed": 140.736664313004,
+            "endpointErrorRate": 0,
+            "intelligenceIndexTimePerTask": 949.3578941136345
+          }
+        },
+        {
+          "label": "GLM-5.3-Flash (max)",
+          "provider": "Novita",
+          "performance": {
+            "outputSpeed": 108.753912216065,
+            "endpointErrorRate": 0,
+            "intelligenceIndexTimePerTask": 1228.5485692811185
+          }
+        },
+        {
+          "label": "GLM-5.3-Flash (max)",
+          "provider": "Fireworks",
+          "performance": {
+            "outputSpeed": 141.771367014388,
+            "endpointErrorRate": 0,
+            "intelligenceIndexTimePerTask": 942.4291101263864
+          }
+        },
+        {
+          "label": "GLM-5.3-Flash (max)",
+          "provider": "Databricks",
+          "performance": {
+            "outputSpeed": 114.064186310928,
+            "endpointErrorRate": 0,
+            "intelligenceIndexTimePerTask": 1171.3533193719934
+          }
+        },
+        {
+          "label": "GLM-5.3-Flash (max)",
+          "provider": "SiliconFlow",
+          "performance": {
+            "outputSpeed": 50.7701580501671,
+            "endpointErrorRate": 0,
+            "intelligenceIndexTimePerTask": 2631.653482834318
+          }
+        },
+        {
+          "label": "GLM-5.3-Flash (max)",
+          "provider": "GMI",
+          "performance": {
+            "outputSpeed": 518.595583386098,
+            "endpointErrorRate": 0.06382978723404255,
+            "intelligenceIndexTimePerTask": 257.63710208325824
+          }
+        }
+      ]
+    }
+  ]
+}

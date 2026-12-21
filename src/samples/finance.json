@@ -1,0 +1,47 @@
+{
+  "title": "Finance",
+  "prompt": "Get the AAPL:NASDAQ quote and build a shares-to-value calculator.",
+  "trace": {
+    "count": 20,
+    "candidates": [
+      {
+        "name": "dataforseo/serp/google-finance-quote",
+        "price": 0.002
+      }
+    ],
+    "selected": "dataforseo/serp/google-finance-quote",
+    "reason": "finance stock price AAPL"
+  },
+  "charges": [
+    {
+      "tool": "dataforseo/serp/google-finance-quote",
+      "cost": 0.002
+    },
+    {
+      "tool": "Gemini · retry",
+      "cost": 0.00015
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "Studio",
+      "code": " function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } }function App({state,set,data}){const d=data||{};const p=typeof d.price===\"number\"?d.price:0;const cur=d.price_currency||\"USD\";const raw=_nullishCoalesce(state.shares, () => (\"10\"));const num=parseFloat(raw);const sh=Number.isFinite(num)&&num>=0?num:0;const val=sh*p;const delta=typeof d.price_delta===\"number\"?d.price_delta:0;const pct=typeof d.percentage_delta===\"number\"?d.percentage_delta:0;const posVal=sh*delta;return __vendNode('div', { style: {background:\"#f4f7fb\",color:\"#0f172a\",borderRadius:16,fontFamily:\"system-ui,sans-serif\",width:\"100%\",boxSizing:\"border-box\"},}, __vendNode('div', { style: {background:\"#0f4c81\",color:\"#ffffff\",borderRadius:16,padding:16},}, __vendNode('div', { style: {display:\"flex\",justifyContent:\"space-between\",alignItems:\"center\",gap:8},}, __vendNode('div', null, __vendNode('div', { style: {fontSize:13,opacity:0.85},}, d.displayed_name||\"AAPL:NASDAQ\"), __vendNode('div', { style: {fontSize:15,fontWeight:700},}, d.identifier||d.ticker||\"AAPL\")), __vendNode('svg', { viewBox: \"0 0 64 28\"   , width: \"64\", height: \"28\",}, __vendNode('polyline', { fill: \"none\", stroke: \"#6ee7b7\", strokeWidth: \"3\", strokeLinecap: \"round\", strokeLinejoin: \"round\", points: \"2,24 18,18 34,20 48,10 62,4\"    ,}))), __vendNode('div', { style: {fontSize:28,fontWeight:800,marginTop:8},}, p.toFixed(2), \" \" , cur), __vendNode('div', { style: {fontSize:14,marginTop:4,color:\"#a7f3d0\"},}, delta>=0?\"+\":\"\", delta.toFixed(2), \" (\" , pct>=0?\"+\":\"\", pct.toFixed(2), \"%)\"), __vendNode('div', { style: {fontSize:12,opacity:0.8,marginTop:4},}, \"Snapshot: \" , d.timestamp||\"N/A\")), __vendNode('div', { style: {padding:16},}, __vendNode('div', { style: {background:\"#ffffff\",borderRadius:16,padding:14,marginBottom:12},}, __vendNode('div', { style: {fontSize:13,color:\"#475569\"},}, \"Position Value\" ), __vendNode('div', { style: {fontSize:28,fontWeight:800,color:\"#0f4c81\",marginTop:2},}, val.toFixed(2), \" \" , cur), __vendNode('div', { style: {fontSize:14,color:\"#334155\",marginTop:4},}, \"Change on \"  , sh, \" shares: \"  , posVal>=0?\"+\":\"\", posVal.toFixed(2), \" \" , cur)), __vendNode('label', { style: {display:\"block\",fontSize:14,fontWeight:600,marginBottom:6},}, \"Shares\"), __vendNode('input', { type: \"number\", min: \"0\", step: \"any\", value: raw, onChange: e=>set({shares:e.target.value}), style: {width:\"100%\",boxSizing:\"border-box\",padding:10,fontSize:16,borderRadius:12,border:\"1px solid #cbd5e1\",background:\"#ffffff\",color:\"#0f172a\",marginBottom:10},}), __vendNode('div', { style: {display:\"flex\",gap:8},}, [1,10,50,100].map(n=>__vendNode('button', { key: n, type: \"button\", onClick: ()=>set({shares:String(n)}), style: {flex:1,padding:\"8px 6px\",fontSize:14,fontWeight:600,borderRadius:12,border:\"none\",background:sh===n?\"#0f4c81\":\"#e2e8f0\",color:sh===n?\"#ffffff\":\"#0f172a\",cursor:\"pointer\"},}, n)))))}",
+      "data": {
+        "type": "google_finance_market_instrument_element",
+        "ticker": "AAPL",
+        "price": 337.76,
+        "price_delta": 9.029999,
+        "price_currency": "USD",
+        "identifier": "AAPL:NASDAQ",
+        "displayed_name": "Apple Inc",
+        "url": "https://google.com/finance/quote/AAPL:NASDAQ?hl=en&gl=us",
+        "location": "America/New_York",
+        "trend": "up",
+        "timestamp": "2026-12-19 01:05:00 +00:00",
+        "percentage_delta": 2.7469347
+      }
+    }
+  ],
+  "date": "2026-12-21",
+  "mode": "replay"
+}

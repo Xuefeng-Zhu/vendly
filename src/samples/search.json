@@ -1,0 +1,110 @@
+{
+  "mode": "replay",
+  "title": "Search & SEO",
+  "prompt": "Find OpenUI documentation on the web and make a reading tracker.",
+  "charges": [
+    {
+      "tool": "tinyfish/free/search",
+      "cost": 0
+    },
+    {
+      "tool": "Gemini · design",
+      "cost": 0.00015
+    }
+  ],
+  "trace": {
+    "count": 20,
+    "candidates": [
+      {
+        "name": "tinyfish/free/search",
+        "price": 0
+      }
+    ],
+    "selected": "tinyfish/free/search",
+    "reason": "web search TinyFish free search"
+  },
+  "date": "2026-12-21",
+  "blocks": [
+    {
+      "kind": "Studio",
+      "code": " function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }function App({state,set,data}){const items=_nullishCoalesce(_optionalChain([data, 'optionalAccess', _2 => _2.results]), () => ([]));const done=_nullishCoalesce(state.done, () => ({}));const filter=_nullishCoalesce(state.filter, () => (\"all\"));const custom=_nullishCoalesce(state.custom, () => ([]));const title=_nullishCoalesce(state.title, () => (\"\"));const url=_nullishCoalesce(state.url, () => (\"\"));const note=_nullishCoalesce(state.note, () => (\"\"));const all=[...items,...custom];const total=all.length;const readCount=all.filter((_,i)=>Boolean(done[i])).length;const pct=total?Math.round((readCount/total)*100):0;const visible=all.map((r,i)=>({r,i})).filter(({r,i})=>filter===\"all\"||(filter===\"done\"&&done[i])||(filter===\"todo\"&&!done[i]));const addDoc=()=>{const t=title.trim();if(!t)return;set({custom:[...custom,{title:t,url:url.trim(),site_name:url.trim()?\"custom\":\"manual\",snippet:note.trim()||\"Manual reading item\"}],title:\"\",url:\"\",note:\"\"});};return __vendNode('div', { style: {width:\"100%\",fontFamily:\"system-ui,sans-serif\",color:\"#111827\"},}, __vendNode('div', { style: {background:\"linear-gradient(135deg,#0f766e 0%,#14b8a6 100%)\",color:\"#ffffff\",borderRadius:16,padding:16,marginBottom:12},}, __vendNode('div', { style: {display:\"flex\",justifyContent:\"space-between\",alignItems:\"baseline\",gap:8},}, __vendNode('span', { style: {fontSize:14,fontWeight:600,letterSpacing:\"0.02em\"},}, \"OPENUI DOCS\" ), __vendNode('span', { style: {fontSize:28,fontWeight:700,lineHeight:1.1},}, readCount, \"/\", total)), __vendNode('div', { style: {fontSize:14,opacity:0.92,marginTop:4},}, pct, \"% read from \"   , _nullishCoalesce(_optionalChain([data, 'optionalAccess', _3 => _3.query]), () => (\"saved snapshot\"))), __vendNode('div', { style: {height:8,borderRadius:99,background:\"rgba(255,255,255,0.28)\",marginTop:10,overflow:\"hidden\"},}, __vendNode('div', { style: {height:\"100%\",width:pct+\"%\",background:\"#ffffff\",borderRadius:99},}))), __vendNode('div', { style: {display:\"flex\",gap:6,marginBottom:10},}, [[\"all\",\"All\"],[\"todo\",\"Unread\"],[\"done\",\"Read\"]].map(([k,lbl])=>__vendNode('button', { key: k, onClick: ()=>set({filter:k}), style: {flex:1,padding:\"8px 10px\",borderRadius:12,border:\"1px solid #cbd5e1\",background:filter===k?\"#0f766e\":\"#f0fdfa\",color:filter===k?\"#ffffff\":\"#0f766e\",fontSize:14,fontWeight:600},}, lbl))), __vendNode('div', { style: {display:\"flex\",flexDirection:\"column\",gap:8,marginBottom:12},}, visible.map(({r,i})=>__vendNode('div', { key: i, style: {background:\"#f0fdfa\",border:\"1px solid #ccfbf1\",borderRadius:16,padding:12},}, __vendNode('label', { style: {display:\"flex\",alignItems:\"flex-start\",gap:10,cursor:\"pointer\"},}, __vendNode('input', { type: \"checkbox\", checked: Boolean(done[i]), onChange: e=>set({done:{...done,[i]:e.target.checked}}), style: {marginTop:3,width:16,height:16,accentColor:\"#0f766e\"},}), __vendNode('div', { style: {flex:1,minWidth:0},}, __vendNode('div', { style: {fontSize:15,fontWeight:600,textDecoration:done[i]?\"line-through\":\"none\",color:\"#111827\"},}, r.title), __vendNode('div', { style: {fontSize:14,color:\"#334155\",marginTop:2},}, r.snippet), r.url?__vendNode('div', { style: {fontSize:14,color:\"#0f766e\",marginTop:4,wordBreak:\"break-all\"},}, r.url):null)))), visible.length===0?__vendNode('div', { style: {background:\"#f0fdfa\",borderRadius:16,padding:14,fontSize:14,color:\"#334155\"},}, \"No matching items in snapshot.\"    ):null), __vendNode('div', { style: {background:\"#f0fdfa\",border:\"1px solid #ccfbf1\",borderRadius:16,padding:12,display:\"flex\",flexDirection:\"column\",gap:8},}, __vendNode('div', { style: {fontSize:14,fontWeight:600,color:\"#0f766e\"},}, \"Add reading item\"  ), __vendNode('input', { type: \"text\", value: title, onChange: e=>set({title:e.target.value}), placeholder: \"Doc title\" , style: {padding:\"8px 10px\",borderRadius:12,border:\"1px solid #99f6e4\",background:\"#ffffff\",fontSize:14,color:\"#111827\"},}), __vendNode('input', { type: \"text\", value: url, onChange: e=>set({url:e.target.value}), placeholder: \"Doc URL (optional)\"  , style: {padding:\"8px 10px\",borderRadius:12,border:\"1px solid #99f6e4\",background:\"#ffffff\",fontSize:14,color:\"#111827\"},}), __vendNode('input', { type: \"text\", value: note, onChange: e=>set({note:e.target.value}), onKeyDown: e=>{if(e.key===\"Enter\")addDoc();}, placeholder: \"Key takeaway or note\"   , style: {padding:\"8px 10px\",borderRadius:12,border:\"1px solid #99f6e4\",background:\"#ffffff\",fontSize:14,color:\"#111827\"},}), __vendNode('button', { onClick: addDoc, style: {padding:\"9px 12px\",borderRadius:12,border:\"none\",background:\"#0f766e\",color:\"#ffffff\",fontSize:14,fontWeight:600},}, \"Add to tracker\"  )));}",
+      "data": {
+        "query": "OpenUI generative UI documentation",
+        "results": [
+          {
+            "position": 1,
+            "site_name": "openui.com",
+            "snippet": "is the open standard for Generative UI. At its core is **OpenUI Lang**, a compact language that lets models respond with live, interactive interfaces built from your own components, instead of only",
+            "title": "Introduction",
+            "url": "https://openui.com/docs"
+          },
+          {
+            "position": 2,
+            "site_name": "openui.com",
+            "snippet": "OpenUI Gateway natively supports Generative UI with OpenUI Lang. It validates model output against your component library, corrects eligible errors as responses stream, and automatically retries",
+            "title": "Generative UI Quickstart",
+            "url": "https://openui.com/docs/gateway/generate-openui-lang"
+          },
+          {
+            "position": 3,
+            "site_name": "www.openui.com",
+            "snippet": "1. Define a component library. Create a custom library for the application's design system, or start with OpenUI's built-in library:.",
+            "title": "Backend setup | OpenUI - The Open Standard for Generative UI",
+            "url": "https://www.openui.com/docs/build-agents/backend-setup"
+          },
+          {
+            "position": 4,
+            "site_name": "openui.com",
+            "snippet": "the conversation:** Send an interaction and its current values back as the next turn.\n* **Update in place:** Refresh data, change state, or open a link without another model request.\nForm",
+            "title": "Generative UI",
+            "url": "https://openui.com/docs/agent/core-concepts/generative-ui"
+          },
+          {
+            "position": 5,
+            "site_name": "www.openui.com",
+            "snippet": "Documentation 24416stars. OpenUI Library. Product updates, deep dives, and notes on building generative UI with OpenUI. How ChatGPT Intelligent UI works ...",
+            "title": "Generative UI blog",
+            "url": "https://www.openui.com/blog"
+          },
+          {
+            "position": 6,
+            "site_name": "openui.com",
+            "snippet": "agent framework, tools, and streaming transport. To make the agent respond with generated UI, give it a component library to build from and the instructions for writing OpenUI Lang with that library.",
+            "title": "Set up UI generation",
+            "url": "https://openui.com/docs/build-agents/ui-generation"
+          },
+          {
+            "position": 7,
+            "site_name": "openui.com",
+            "snippet": "your own\n\n<Cards>\n<Card title=\"Set up UI generation\" href=\"/docs/build-agents/ui-generation\">\nDefine the component library and add its generated instructions to the agent.\n</Card>",
+            "title": "Overview",
+            "url": "https://openui.com/docs/build-agents"
+          },
+          {
+            "position": 8,
+            "site_name": "www.openui.com",
+            "snippet": "Open-source infrastructure for AI apps and agents to respond with interactive UI, not just text. Build with your own components, models and design system.",
+            "title": "OpenUI - The Open Standard for Generative UI",
+            "url": "https://www.openui.com/"
+          },
+          {
+            "position": 9,
+            "site_name": "github.com",
+            "snippet": "OpenUI is a full-stack, framework-agnostic Generative UI framework. Documentation Detailed documentation is available at openui.com. mobile, PDF, email, video ...",
+            "title": "thesysdev/openui: The Open Standard for Generative UI",
+            "url": "https://github.com/thesysdev/openui"
+          },
+          {
+            "position": 10,
+            "site_name": "medium.com",
+            "snippet": "OpenUI's documentation includes a direct comparison against several other generative interface approaches, including JSON Render from Vercel, ...",
+            "title": "Stop Letting AI Write UI Code: Meet OpenUI | by Dr. Fadi Shaar | Open Intelligence",
+            "url": "https://medium.com/open-intelligence/stop-letting-ai-write-ui-code-meet-openui-87dfd5b2672f"
+          }
+        ],
+        "total_results": 10,
+        "page": 0
+      }
+    }
+  ]
+}

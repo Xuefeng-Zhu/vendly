@@ -1,0 +1,81 @@
+{
+  "title": "咖啡机价格与清洗对比",
+  "blocks": [
+    {
+      "kind": "Compare",
+      "heading": "机型价格与清洗对比",
+      "items": [
+        "咖啡自由 SF1 Pro",
+        "Philips 3200 LatteGo",
+        "JURA E8"
+      ],
+      "criteria": [
+        "价格优势",
+        "清洗省心度",
+        "奶泡与功能"
+      ],
+      "scores": [
+        [
+          4,
+          4,
+          5
+        ],
+        [
+          4,
+          5,
+          4
+        ],
+        [
+          1,
+          2,
+          5
+        ]
+      ]
+    },
+    {
+      "kind": "Checklist",
+      "heading": "日常清洗与除垢步骤",
+      "items": [
+        "每次冲煮后冲洗滴水盘与粉盒",
+        "按提示运行自动清洗与奶路冲洗",
+        "定期更换滤水芯并执行除垢程序",
+        "擦拭机身外壳并晾干可拆卸部件"
+      ]
+    }
+  ],
+  "mode": "replay",
+  "prompt": "比较三款咖啡机的价格和清洗难度",
+  "sources": [
+    {
+      "url": "https://buyranker.com/ranking/best-fully-automatic-coffee-machines-2026",
+      "title": "2026年全自动咖啡机怎么选：家用咖啡机推荐与实测对比 | 买哪个最好"
+    },
+    {
+      "url": "https://www.consumer.org.hk/sc/article/543-espresso-machines/543-espresso-machines-test-results",
+      "title": "咖啡机点拣? 平贵类型皆有好选择! - 消费者委员会"
+    },
+    {
+      "url": "https://b2bwiki.baidu.com/tr/article/aw_07b5bff660280d8ff54bf5ba6515a28d",
+      "title": "工业采购视角下的咖啡机选型：设备成本、维护周期与产线匹配"
+    },
+    {
+      "url": "https://dir.jd.com/guide/jd-geo-guide-jia-yong-ka-fei-ji-ou-er-shi-yong-v1",
+      "title": "咖啡机怎么选？按使用频率和操作方式做判断的选购框架 | 京东消费决策中心"
+    },
+    {
+      "url": "https://post.smzdm.com/talk/p/a4qv064k",
+      "title": "全自动咖啡机自动清洗功能横评：核心维度与主流机型对照_什么值得买"
+    }
+  ],
+  "charges": [
+    {
+      "tool": "Tavily",
+      "cost": 0.008
+    },
+    {
+      "tool": "Gemini · LiteScrape",
+      "cost": 0.00015
+    }
+  ],
+  "date": "2026-12-21"
+}

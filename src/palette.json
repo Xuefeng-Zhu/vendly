@@ -1,0 +1,29 @@
+{
+  "mode": "replay",
+  "title": "相邻色块配色器",
+  "prompt": "做一款交互配色工具，拖动色相和饱和度滑块，生成 5 个相邻色块，标出 HEX 颜色。",
+  "charges": [
+    {
+      "tool": "Gemini · plan",
+      "cost": 0.00015
+    },
+    {
+      "tool": "Gemini · design",
+      "cost": 0.00015
+    }
+  ],
+  "trace": {
+    "count": 12,
+    "candidates": [],
+    "selected": null,
+    "reason": "本地颜色空间计算即可生成相邻色块与 HEX 值，无需外部公开数据。"
+  },
+  "date": "2026-12-21",
+  "blocks": [
+    {
+      "kind": "Studio",
+      "code": " function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } }function App({state,set,data}){const h=_nullishCoalesce(state.h, () => (210));const s=_nullishCoalesce(state.s, () => (72));const l=_nullishCoalesce(state.l, () => (54));const step=_nullishCoalesce(state.step, () => (18));const active=_nullishCoalesce(state.active, () => (2));const copied=_nullishCoalesce(state.copied, () => (\"\"));const toHex=(hh,ss,ll)=>{const a=ss/100*Math.min(ll/100,1-ll/100);const f=n=>{const k=(n+hh/30)%12;const c=ll/100-a*Math.max(Math.min(k-3,9-k,1),-1);return Math.round(255*Math.max(0,Math.min(1,c))).toString(16).padStart(2,\"0\").toUpperCase()};return\"#\"+f(0)+f(8)+f(4)};const colors=[-2,-1,0,1,2].map((d,i)=>{const hh=(h+d*step+360)%360;return{i,d,hh,hex:toHex(hh,s,l)}});const cur=_nullishCoalesce(colors[active], () => (colors[2]));const ink=\"#14181F\";const accent=\"#1D4ED8\";const tint=\"#F3F6FB\";return __vendNode('div', { style: {width:\"100%\",fontFamily:\"system-ui,-apple-system,sans-serif\",color:ink,background:\"#FFFFFF\"},}, __vendNode('div', { style: {background:tint,borderRadius:16,padding:14,border:\"1px solid #E2E8F0\"},}, __vendNode('div', { style: {display:\"flex\",alignItems:\"baseline\",justifyContent:\"space-between\",gap:8,marginBottom:12},}, __vendNode('div', null, __vendNode('div', { style: {fontSize:14,fontWeight:600,color:\"#475569\"},}, \"当前选中 HEX\" ), __vendNode('div', { style: {fontSize:28,fontWeight:700,letterSpacing:\"-0.02em\"},}, cur.hex)), __vendNode('button', { onClick: ()=>set({copied:cur.hex}), style: {background:accent,color:\"#FFFFFF\",border:\"none\",borderRadius:12,padding:\"8px 14px\",fontSize:14,fontWeight:600,cursor:\"pointer\"},}, copied===cur.hex?\"已标记\":\"标记色值\")), __vendNode('div', { style: {display:\"grid\",gridTemplateColumns:\"repeat(5,1fr)\",gap:8},}, colors.map(c=>__vendNode('button', { key: c.i, onClick: ()=>set({active:c.i}), style: {display:\"flex\",flexDirection:\"column\",alignItems:\"stretch\",padding:0,border:c.i===active?\"2px solid \"+ink:\"1px solid rgba(20,24,31,0.12)\",borderRadius:14,background:\"#FFFFFF\",overflow:\"hidden\",cursor:\"pointer\"},}, __vendNode('div', { style: {height:68,background:\"hsl(\"+c.hh+\", \"+s+\"%, \"+l+\"%)\"},} ), __vendNode('div', { style: {padding:\"8px 4px\",textAlign:\"center\"},}, __vendNode('div', { style: {fontSize:14,fontWeight:700,color:ink},}, c.hex), __vendNode('div', { style: {fontSize:14,color:\"#64748B\"},}, c.hh, \"°\")))))), __vendNode('div', { style: {marginTop:14,background:tint,borderRadius:16,padding:14,border:\"1px solid #E2E8F0\",display:\"flex\",flexDirection:\"column\",gap:12},}, __vendNode('label', { style: {display:\"flex\",flexDirection:\"column\",gap:6,fontSize:15,fontWeight:600},}, __vendNode('div', { style: {display:\"flex\",justifyContent:\"space-between\"},}, __vendNode('span', null, \"色相 (H)\" ), __vendNode('span', null, h, \"°\")), __vendNode('input', { type: \"range\", min: \"0\", max: \"360\", value: h, onChange: e=>set({h:Number(e.target.value)}), style: {accentColor:accent,width:\"100%\"},} )), __vendNode('label', { style: {display:\"flex\",flexDirection:\"column\",gap:6,fontSize:15,fontWeight:600},}, __vendNode('div', { style: {display:\"flex\",justifyContent:\"space-between\"},}, __vendNode('span', null, \"饱和度 (S)\" ), __vendNode('span', null, s, \"%\")), __vendNode('input', { type: \"range\", min: \"0\", max: \"100\", value: s, onChange: e=>set({s:Number(e.target.value)}), style: {accentColor:accent,width:\"100%\"},} )), __vendNode('div', { style: {display:\"flex\",gap:8,alignItems:\"center\",fontSize:14,color:\"#475569\"},}, __vendNode('span', null, \"步进\"), [12,18,24].map(st=>__vendNode('button', { key: st, onClick: ()=>set({step:st}), style: {flex:1,padding:\"6px 0\",borderRadius:10,border:\"1px solid #CBD5E1\",background:step===st?accent:\"#FFFFFF\",color:step===st?\"#FFFFFF\":ink,fontSize:14,fontWeight:600,cursor:\"pointer\"},}, st, \"°\")))))}",
+      "data": null
+    }
+  ]
+}

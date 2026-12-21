@@ -1,0 +1,80 @@
+export const examples = {
+  finance: [
+    'Finance',
+    '金融',
+    'Get the AAPL:NASDAQ quote and build a shares-to-value calculator.',
+    '查询 AAPL:NASDAQ 报价，做一个可调股数的市值计算器。',
+  ],
+  travel: [
+    'Travel',
+    '出行',
+    'Compare one-way flights from SFO to LAX on 2027-01-15 for one adult, filter by departure time.',
+    '比较 2027 年 1 月 15 日从 SFO 到 LAX 的单程航班，一名成人，按起飞时间筛选。',
+  ],
+  news: [
+    'News',
+    '新闻',
+    'Make a space exploration news reader with a keyword filter.',
+    '做一个太空探索新闻阅读器，支持按关键词筛选。',
+  ],
+  shop: [
+    'E-commerce',
+    '电商',
+    'Find wireless headphones on Amazon and filter by price.',
+    '查找亚马逊上的无线耳机，按预算筛选。',
+  ],
+  social: [
+    'Social Media',
+    '社交媒体',
+    'Find public Reddit posts about urban gardening and sort them by score.',
+    '搜索 Reddit 的城市园艺公开帖子，按得分排序。',
+  ],
+  compute: [
+    'Compute & Storage',
+    '计算与存储',
+    'Build a sortable inference provider leaderboard from Artificial Analysis.',
+    '用 Artificial Analysis 的推理服务数据制作可排序的模型服务榜单。',
+  ],
+  phone: [
+    'Phone & Messaging',
+    '电话与消息',
+    'Check the format of fictional US number +14155550123 and show the normalized number.',
+    '使用虚构的美国号码 +14155550123 测试号码格式，显示标准化结果。',
+  ],
+  lead: [
+    'Lead Gen',
+    '企业线索',
+    'Look up public company information for OpenAI and make a research notebook.',
+    '用 OpenAI 的公开企业资料制作调研笔记本。',
+  ],
+  web: [
+    'Web Tools',
+    '网页工具',
+    'Turn https://example.com/ into a markdown reader with a word counter.',
+    '将 https://example.com/ 转换成带字数统计的 Markdown 阅读器。',
+  ],
+  crypto: [
+    'Crypto & DeFi',
+    '加密市场',
+    'Show a BTC market price snapshot and a unit converter using DefiLlama.',
+    '用 DefiLlama 的 BTC 价格快照做单位换算器。',
+  ],
+  data: [
+    'Data',
+    '数据',
+    'Show Seattle population in 2022 from the US Census, with a percentage calculator.',
+    '按美国人口普查数据查询 2022 年西雅图人口，支持换算不同百分比。',
+  ],
+  search: [
+    'Search & SEO',
+    '搜索与 SEO',
+    'Find OpenUI documentation on the web and make a reading tracker.',
+    '搜索 OpenUI 官方文档，做一个阅读进度工具。',
+  ],
+  ai: [
+    'Gen AI',
+    '生成式 AI',
+    'Build a color palette with adjustable hue and saturation and five HEX swatches.',
+    '做一款交互配色工具，拖动色相和饱和度滑块，生成 5 个相邻色块，标出 HEX 颜色。',
+  ],
+}

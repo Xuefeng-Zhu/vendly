@@ -1,0 +1,44 @@
+{
+  "mode": "replay",
+  "title": "Lead Gen",
+  "prompt": "Look up public company information for OpenAI and make a research notebook.",
+  "charges": [
+    {
+      "tool": "datalegion/company/enrich/base",
+      "cost": 0.01
+    },
+    {
+      "tool": "Gemini · design",
+      "cost": 0.00015
+    }
+  ],
+  "trace": {
+    "count": 20,
+    "candidates": [
+      {
+        "name": "datalegion/company/enrich/base",
+        "price": 0.01
+      }
+    ],
+    "selected": "datalegion/company/enrich/base",
+    "reason": "public company enrichment company name domain information"
+  },
+  "date": "2026-12-21",
+  "blocks": [
+    {
+      "kind": "Studio",
+      "code": " function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }function App({state,set,data}){\n  const d=_nullishCoalesce(_optionalChain([data, 'optionalAccess', _ => _[0]]), () => ({name:\"openai\",domain:\"openai.com\",industry:\"research services\",description:\"openai is an ai research and deployment company dedicated to ensuring that general-purpose artificial intelligence benefits all of humanity.\",founded:2015,size:\"1001-5000\",type:\"private\"}));\n  const notes=_nullishCoalesce(state.notes, () => (\"\"));\n  const status=_nullishCoalesce(state.status, () => (\"Active Research\"));\n  return __vendNode('div', { style: {width:\"100%\",background:\"#f8fafc\",color:\"#0f172a\",fontFamily:\"system-ui,sans-serif\",padding:\"0 0 24px 0\",boxSizing:\"border-box\"},}\n    , __vendNode('div', { style: {background:\"#e0f2fe\",padding:\"20px\",borderRadius:\"0 0 16px 16px\",borderBottom:\"1px solid #bae6fd\"},}\n      , __vendNode('div', { style: {display:\"flex\",justifyContent:\"space-between\",alignItems:\"center\",marginBottom:\"12px\"},}\n        , __vendNode('span', { style: {fontSize:\"12px\",fontWeight:\"700\",textTransform:\"uppercase\",color:\"#0369a1\",letterSpacing:\"0.05em\"},}, d.industry)\n        , __vendNode('span', { style: {background:\"#bae6fd\",color:\"#0369a1\",padding:\"4px 10px\",borderRadius:\"12px\",fontSize:\"12px\",fontWeight:\"600\"},}, d.type)\n      )\n      , __vendNode('div', { style: {fontSize:\"28px\",fontWeight:\"800\",color:\"#0369a1\",lineHeight:\"1.1\",textTransform:\"none\",marginBottom:\"8px\"},}, d.name===\"openai\"?\"OpenAI\":d.name)\n      , __vendNode('div', { style: {fontSize:\"14px\",color:\"#475569\",marginBottom:\"16px\"},}, d.domain, \" | Founded \"   , d.founded, \" | Size: \"   , d.size, \" staff\" )\n      , __vendNode('svg', { viewBox: \"0 0 400 70\"   , style: {width:\"100%\",height:\"70px\",background:\"#bae6fd\",borderRadius:\"12px\"},}\n        , __vendNode('path', { d: \"M 0 35 Q 100 10 200 35 T 400 35\"          , fill: \"none\", stroke: \"#0284c7\", strokeWidth: \"3\",})\n        , __vendNode('circle', { cx: \"200\", cy: \"35\", r: \"6\", fill: \"#0369a1\",})\n        , __vendNode('text', { x: \"15\", y: \"25\", fill: \"#0369a1\", fontSize: \"12\", fontWeight: \"700\",}, \"Company snapshot\"   )\n        , __vendNode('text', { x: \"15\", y: \"52\", fill: \"#475569\", fontSize: \"11\",}, \"Research & deployment\"   )\n      )\n    )\n    , __vendNode('div', { style: {padding:\"16px 16px 0 16px\"},}\n      , __vendNode('div', { style: {fontSize:\"14px\",color:\"#334155\",lineHeight:\"1.5\",marginBottom:\"16px\",background:\"#ffffff\",padding:\"14px\",borderRadius:\"12px\",border:\"1px solid #e2e8f0\"},}, d.description)\n      , __vendNode('div', { style: {fontSize:\"14px\",fontWeight:\"700\",marginBottom:\"8px\",color:\"#1e293b\"},}, \"Research Status\" )\n      , __vendNode('select', { value: status, onChange: e=>set({status:e.target.value}), style: {width:\"100%\",padding:\"12px\",borderRadius:\"12px\",border:\"1px solid #cbd5e1\",background:\"#ffffff\",fontSize:\"14px\",marginBottom:\"16px\",color:\"#0f172a\",outline:\"none\"},}\n        , __vendNode('option', { value: \"Active Research\" ,}, \"Active Research\" )\n        , __vendNode('option', { value: \"Deployment Phase\" ,}, \"Deployment Phase\" )\n        , __vendNode('option', { value: \"Review Pending\" ,}, \"Review Pending\" )\n      )\n      , __vendNode('div', { style: {fontSize:\"14px\",fontWeight:\"700\",marginBottom:\"8px\",color:\"#1e293b\"},}, \"Notebook & Findings\"  )\n      , __vendNode('textarea', { value: notes, onChange: e=>set({notes:e.target.value}), placeholder: \"Type research notes here...\"   , style: {width:\"100%\",height:\"100px\",padding:\"12px\",borderRadius:\"12px\",border:\"1px solid #cbd5e1\",background:\"#ffffff\",fontSize:\"14px\",boxSizing:\"border-box\",resize:\"none\",color:\"#0f172a\",outline:\"none\"},})\n      , __vendNode('div', { style: {fontSize:\"12px\",color:\"#64748b\",marginTop:\"8px\",display:\"flex\",justifyContent:\"space-between\"},}\n        , __vendNode('span', null, \"Mode: Manual Entry\"  )\n        , __vendNode('span', null, notes.length, \" chars\" )\n      )\n    )\n  );\n}",
+      "data": [
+        {
+          "name": "openai",
+          "domain": "openai.com",
+          "industry": "research services",
+          "description": "openai is an ai research and deployment company dedicated to ensuring that general-purpose artificial intelligence benefits all of humanity. ai is an extremely powerful tool that must be created with safety and human needs at its core. openai is dedicated to putting that alignment of interests first — ahead of profit.\n\nto achieve our mission, we must encompass and value the many different perspectives, voices, and experiences that form ",
+          "founded": 2015,
+          "size": "1001-5000",
+          "type": "private"
+        }
+      ]
+    }
+  ]
+}

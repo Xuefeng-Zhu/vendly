@@ -1,0 +1,351 @@
+dialog:has(.progress) {
+  width: min(94%, 750px);
+  background: #fffef9;
+}
+dialog:has(.progress) .inside {
+  padding: 0;
+}
+dialog:has(.progress) .top {
+  padding: 20px 24px;
+  border-bottom: var(--line);
+}
+dialog:has(.progress) h2 {
+  font-size: clamp(22px, 4vw, 29px);
+}
+.progress {
+  display: grid;
+  grid-template-columns: 46% 54%;
+}
+.vend-scene {
+  background:
+    radial-gradient(#608dca52 1px, transparent 1.25px) 0 0 / 14px 14px,
+    #dcf0ff;
+  border-right: var(--line);
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding: 32px 0;
+  overflow: hidden;
+}
+.cabinet {
+  position: relative;
+  width: 73%;
+}
+.cabinet img {
+  display: block;
+  width: 100%;
+}
+.mechanism,
+.rays {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sr-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.order {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 26px;
+  min-width: 0;
+}
+.progress .order-request {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0 0 14px;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.order .stage {
+  padding: 9px 0;
+  position: relative;
+  line-height: 1.28;
+}
+.stage:has(+ .stage)::after {
+  content: '';
+  position: absolute;
+  top: calc(50% + 15px);
+  bottom: -9px;
+  width: 2px;
+  background: #dcdee6;
+  left: 14px;
+}
+.stage.done:has(+ .stage)::after {
+  background: #72dca2;
+}
+
+.order .stage small {
+  overflow-wrap: anywhere;
+  font:
+    500 11px/1.4 'IBM Plex Mono',
+    monospace;
+  margin-top: 3px;
+}
+.order .stage .pulse {
+  flex: none;
+  margin-right: 6px;
+}
+.order-foot {
+  border-top: 1px solid #d7d9de;
+  margin-top: 15px;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.order-foot span {
+  color: #565b69;
+  font:
+    500 13px 'IBM Plex Mono',
+    monospace;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.order-foot button {
+  border-radius: 12px;
+  font-size: 14px;
+  padding: 7px 11px;
+  background: #e9efff;
+  color: #1945cf;
+}
+@media (max-width: 660px) {
+  dialog:has(.progress) {
+    width: min(93%, 440px);
+    max-height: 94svh;
+  }
+  dialog:has(.progress) .top {
+    padding: 13px 18px;
+  }
+  .progress {
+    grid-template-columns: 1fr;
+  }
+  .progress .vend-scene {
+    border-right: none;
+    border-bottom: var(--line);
+    padding: 13px 0;
+  }
+  .cabinet {
+    width: clamp(110px, 24svh, 194px);
+  }
+  .order {
+    padding: 15px 20px;
+  }
+  .progress .order-request {
+    font-size: 15px;
+    margin-bottom: 7px;
+  }
+  .order .stage {
+    font-size: 14px;
+    padding: 5px 0;
+  }
+  .order .stage:has(+ .stage)::after {
+    bottom: -5px;
+  }
+  .order-foot {
+    margin-top: 8px;
+    padding-top: 9px;
+  }
+  .restore {
+    width: max-content;
+    max-width: 90%;
+  }
+}
+.slot-light {
+  opacity: 0;
+  animation: slot-sweep 1.62s infinite;
+}
+@keyframes slot-sweep {
+  0%,
+  32%,
+  100% {
+    opacity: 0;
+  }
+  7%,
+  17% {
+    opacity: 1;
+  }
+}
+.button-light {
+  opacity: 0;
+  animation: button-light 1.45s infinite;
+}
+@keyframes button-light {
+  50% {
+    opacity: 0.85;
+  }
+}
+.download {
+  animation: download-scan 1.4s ease-in-out infinite;
+}
+@keyframes download-scan {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  20%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(665px);
+  }
+}
+.workshop {
+  animation: workshop-open 0.31s ease-out;
+}
+@keyframes workshop-open {
+  from {
+    clip-path: inset(0 0 80% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.led {
+  animation: led-cycle 1.6s infinite;
+}
+@keyframes led-cycle {
+  0%,
+  70%,
+  100% {
+    opacity: 0.22;
+  }
+  22%,
+  37% {
+    opacity: 1;
+  }
+}
+.roller,
+.glint {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.roller {
+  animation: roller-spin 1.8s linear infinite;
+}
+@keyframes roller-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.glint {
+  animation: glint 2.25s ease-in-out infinite;
+}
+@keyframes glint {
+  0%,
+  100% {
+    transform: scale(0.63) rotate(-10deg);
+  }
+  50% {
+    transform: scale(1.12) rotate(12deg);
+  }
+}
+.scanner {
+  animation: print-pass 1.65s ease-in-out alternate infinite;
+}
+.repair .scanner {
+  animation-duration: 0.9s;
+}
+.repair .led {
+  fill: #ffae55;
+}
+@keyframes print-pass {
+  to {
+    transform: translateY(400px);
+  }
+}
+.manufacturing {
+  animation:
+    assemble 0.42s ease-out,
+    hover-box 3.3s ease-in-out 0.42s infinite;
+}
+@keyframes assemble {
+  from {
+    transform: translateY(-105px) scale(0.18);
+    opacity: 0;
+  }
+  72% {
+    transform: scale(1.06);
+  }
+}
+@keyframes hover-box {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(18px);
+  }
+}
+.deliver .led {
+  animation: none;
+}
+.deliver .roller {
+  animation-duration: 0.6s;
+}
+.dispensed {
+  animation: vend-drop var(--delivery-time) both;
+}
+@keyframes vend-drop {
+  0% {
+    transform: translate(var(--from-x, 0px), var(--from-y, 0px)) scale(var(--from-size, 1));
+  }
+  16% {
+    transform: translate(0, -36px) rotate(-6deg) scale(1.05);
+    animation-timing-function: cubic-bezier(0.52, 0.01, 0.85, 0.49);
+  }
+  51% {
+    transform: translate(78px, 540px) rotate(7deg) scale(0.61, 0.48);
+    animation-timing-function: ease-out;
+  }
+  66% {
+    transform: translate(78px, 445px) rotate(-7deg) scale(0.65, 0.7);
+    animation-timing-function: ease-in;
+  }
+  78% {
+    transform: translate(78px, 529px) rotate(1deg) scale(0.68, 0.62);
+  }
+  90%,
+  100% {
+    transform: translate(78px, 503px) rotate(-5deg) scale(0.83);
+  }
+}
+.sprinkle {
+  opacity: 0;
+  animation: celebrate 0.55s 0.58s ease-out both;
+}
+@keyframes celebrate {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-275px);
+  }
+}
+.chosen-slot {
+  animation: mark-choice 0.35s both;
+}
+@keyframes mark-choice {
+  to {
+    opacity: 0;
+  }
+}

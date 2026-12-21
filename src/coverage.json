@@ -1,0 +1,67 @@
+{
+  "finance": {
+    "tool": "dataforseo/serp/google-finance-quote",
+    "cost": 0.002,
+    "at": "2026-12-21T00:56:38.216Z"
+  },
+  "travel": {
+    "tool": "serpapi/google/flights",
+    "cost": 0.015,
+    "at": "2026-12-21T00:58:17.992Z"
+  },
+  "news": {
+    "tool": "litescrape/google/news",
+    "cost": 0.00015,
+    "at": "2026-12-21T00:56:38.275Z"
+  },
+  "shop": {
+    "tool": "litescrape/amazon/search",
+    "cost": 0.00015,
+    "at": "2026-12-21T00:57:09.372Z"
+  },
+  "social": {
+    "tool": "litescrape/reddit/search",
+    "cost": 0.00015,
+    "at": "2026-12-21T00:57:09.373Z"
+  },
+  "compute": {
+    "tool": "artificial-analysis/get_llm_providers_leaderboard",
+    "cost": 0.01,
+    "at": "2026-12-21T00:59:05.458Z"
+  },
+  "phone": {
+    "tool": "api.kadec0.xyz/v1/phone-validate",
+    "cost": 0.02,
+    "at": "2026-12-21T00:57:20.857Z"
+  },
+  "lead": {
+    "tool": "datalegion/company/enrich/base",
+    "cost": 0.01,
+    "at": "2026-12-21T00:57:20.859Z"
+  },
+  "web": {
+    "tool": "mrscraper/scrape/markdown",
+    "cost": 0.001,
+    "at": "2026-12-21T00:57:20.860Z"
+  },
+  "crypto": {
+    "tool": "defillama/coins/prices/current/{coins}",
+    "cost": 0.0003,
+    "at": "2026-12-21T00:57:29.733Z"
+  },
+  "data": {
+    "tool": "censusdata.xyz/query",
+    "cost": 0.01,
+    "at": "2026-12-21T00:57:29.737Z"
+  },
+  "search": {
+    "tool": "tinyfish/free/search",
+    "cost": 0,
+    "at": "2026-12-21T00:57:29.737Z"
+  },
+  "ai": {
+    "tool": "litescrape/google/gemini",
+    "cost": 0.00015,
+    "at": "2026-12-21T00:57:35.955Z"
+  }
+}

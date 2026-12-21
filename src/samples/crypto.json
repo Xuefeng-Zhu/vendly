@@ -1,0 +1,43 @@
+{
+  "mode": "replay",
+  "title": "Crypto & DeFi",
+  "prompt": "Show a BTC market price snapshot and a unit converter using DefiLlama.",
+  "charges": [
+    {
+      "tool": "defillama/coins/prices/current/{coins}",
+      "cost": 0.0003
+    },
+    {
+      "tool": "Gemini · design",
+      "cost": 0.00015
+    }
+  ],
+  "trace": {
+    "count": 20,
+    "candidates": [
+      {
+        "name": "defillama/coins/prices/current/{coins}",
+        "price": 0.0003
+      }
+    ],
+    "selected": "defillama/coins/prices/current/{coins}",
+    "reason": "BTC price bitcoin quote"
+  },
+  "date": "2026-12-21",
+  "blocks": [
+    {
+      "kind": "Studio",
+      "code": " function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }function App({state,set,data}){const coin=_optionalChain([data, 'optionalAccess', _ => _.coins, 'optionalAccess', _2 => _2[\"coingecko:bitcoin\"]]);const livePrice=typeof _optionalChain([coin, 'optionalAccess', _3 => _3.price])===\"number\"?coin.price:null;const price=state.price!==undefined&&state.price!==\"\"?Number(state.price):livePrice;const valid=typeof price===\"number\"&&!Number.isNaN(price)&&price>0;const mode=_nullishCoalesce(state.mode, () => (\"btc\"));const rawVal=_nullishCoalesce(state.val, () => ((mode===\"btc\"?\"1\":\"1000\")));const amt=Number(rawVal);const ok=!Number.isNaN(amt)&&amt>=0;const btcVal=valid&&ok?(mode===\"btc\"?amt:amt/price):0;const usdVal=valid&&ok?(mode===\"btc\"?amt*price:amt):0;const satsVal=Math.round(btcVal*100000000);const ts=_optionalChain([coin, 'optionalAccess', _4 => _4.timestamp])?new Date(coin.timestamp*1000).toISOString().replace(\"T\",\" \").slice(0,19)+\" UTC\":\"Missing\";const conf=typeof _optionalChain([coin, 'optionalAccess', _5 => _5.confidence])===\"number\"?(coin.confidence*100).toFixed(1)+\"%\":\"N/A\";const acc=\"#0f766e\";const surf=\"#f0fdfa\";const ink=\"#0f172a\";return __vendNode('div', { style: {width:\"100%\",backgroundColor:\"#ffffff\",color:ink,fontFamily:\"system-ui,-apple-system,sans-serif\"},}, __vendNode('div', { style: {backgroundColor:surf,border:\"1px solid #ccfbf1\",borderRadius:16,padding:16,marginBottom:12},}, __vendNode('div', { style: {display:\"flex\",justifyContent:\"space-between\",alignItems:\"center\",gap:8,marginBottom:6},}, __vendNode('span', { style: {fontSize:14,fontWeight:700,color:acc},}, \"BTC Snapshot · DefiLlama\"   ), __vendNode('span', { style: {fontSize:12,color:\"#475569\",backgroundColor:\"#ffffff\",borderRadius:999,padding:\"2px 8px\",border:\"1px solid #cbd5e1\"},}, \"Conf \" , conf)), __vendNode('div', { style: {fontSize:28,fontWeight:800,letterSpacing:\"-0.02em\",lineHeight:1.15},}, valid?\"$\"+price.toLocaleString(\"en-US\",{minimumFractionDigits:2,maximumFractionDigits:2}):\"Price missing\"), __vendNode('div', { style: {fontSize:13,color:\"#475569\",marginTop:6},}, \"Snapshot time: \"  , ts), !livePrice&&__vendNode('div', { style: {fontSize:13,color:\"#b45309\",marginTop:6},}, \"DefiLlama price missing; enter manual USD price below.\"       )), __vendNode('div', { style: {backgroundColor:\"#f8fafc\",border:\"1px solid #e2e8f0\",borderRadius:16,padding:16,marginBottom:12},}, __vendNode('div', { style: {fontSize:14,fontWeight:700,marginBottom:10},}, \"Unit Converter\" ), __vendNode('div', { style: {display:\"flex\",gap:8,marginBottom:10},}, __vendNode('button', { type: \"button\", onClick: ()=>set({mode:\"btc\",val:\"1\"}), style: {flex:1,padding:\"8px 10px\",borderRadius:12,border:\"1px solid \"+(mode===\"btc\"?acc:\"#cbd5e1\"),backgroundColor:mode===\"btc\"?acc:\"#ffffff\",color:mode===\"btc\"?\"#ffffff\":ink,fontSize:14,fontWeight:600,cursor:\"pointer\"},}, \"BTC to USD / Sats\"    ), __vendNode('button', { type: \"button\", onClick: ()=>set({mode:\"usd\",val:\"1000\"}), style: {flex:1,padding:\"8px 10px\",borderRadius:12,border:\"1px solid \"+(mode===\"usd\"?acc:\"#cbd5e1\"),backgroundColor:mode===\"usd\"?acc:\"#ffffff\",color:mode===\"usd\"?\"#ffffff\":ink,fontSize:14,fontWeight:600,cursor:\"pointer\"},}, \"USD to BTC / Sats\"    )), __vendNode('label', { style: {display:\"block\",fontSize:14,fontWeight:600,marginBottom:6},}, mode===\"btc\"?\"Amount (BTC)\":\"Amount (USD)\"), __vendNode('input', { type: \"number\", step: \"any\", value: rawVal, onChange: e=>set({val:e.target.value}), style: {width:\"100%\",boxSizing:\"border-box\",padding:\"10px 12px\",borderRadius:12,border:\"1px solid #94a3b8\",fontSize:16,color:ink,backgroundColor:\"#ffffff\",marginBottom:10},}), __vendNode('label', { style: {display:\"block\",fontSize:13,fontWeight:600,color:\"#475569\",marginBottom:4},}, \"Override BTC/USD Price (optional)\"   ), __vendNode('input', { type: \"number\", step: \"any\", placeholder: livePrice!==null?String(livePrice):\"Enter USD price\", value: _nullishCoalesce(state.price, () => (\"\")), onChange: e=>set({price:e.target.value}), style: {width:\"100%\",boxSizing:\"border-box\",padding:\"8px 12px\",borderRadius:12,border:\"1px solid #cbd5e1\",fontSize:14,color:ink,backgroundColor:\"#ffffff\"},})), __vendNode('div', { style: {display:\"grid\",gridTemplateColumns:\"1fr 1fr\",gap:10},}, __vendNode('div', { style: {backgroundColor:surf,border:\"1px solid #ccfbf1\",borderRadius:16,padding:14},}, __vendNode('div', { style: {fontSize:13,color:\"#475569\",fontWeight:600},}, mode===\"btc\"?\"USD Value\":\"BTC Value\"), __vendNode('div', { style: {fontSize:20,fontWeight:800,color:acc,marginTop:4,wordBreak:\"break-word\"},}, valid?(mode===\"btc\"?\"$\"+usdVal.toLocaleString(\"en-US\",{minimumFractionDigits:2,maximumFractionDigits:2}):btcVal.toFixed(6)+\" BTC\"):\"—\")), __vendNode('div', { style: {backgroundColor:\"#f8fafc\",border:\"1px solid #e2e8f0\",borderRadius:16,padding:14},}, __vendNode('div', { style: {fontSize:13,color:\"#475569\",fontWeight:600},}, \"Satoshis\"), __vendNode('div', { style: {fontSize:20,fontWeight:800,color:ink,marginTop:4,wordBreak:\"break-word\"},}, valid?satsVal.toLocaleString(\"en-US\")+\" sats\":\"—\"))))}",
+      "data": {
+        "coins": {
+          "coingecko:bitcoin": {
+            "price": 45843.11,
+            "symbol": "BTC",
+            "timestamp": 1797815215,
+            "confidence": 0.999
+          }
+        }
+      }
+    }
+  ]
+}
