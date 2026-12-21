@@ -24,6 +24,7 @@ import '@fontsource-variable/dm-sans'
 import '@fontsource/ibm-plex-mono/500.css'
 import './style.css'
 import { Progress, Mechanism, deliveryMs } from './vending'
+import { Rush } from './rush'
 import { Gallery } from './gallery'
 import { Identity } from './identity'
 import { Trace } from './studio'
@@ -104,7 +105,7 @@ function App() {
   )
   const t = (en, cn) => (zh ? cn : en)
   const [prompt, write] = useState(''),
-    [popup, show] = useState(demo === 'gallery' ? 'gallery' : ''),
+    [popup, show] = useState(demo === 'gallery' || demo === 'arcade' ? demo : ''),
     [active, setApp] = useState(null),
     [saved, save] = useState(readApps)
   const [status, setStatus] = useState({}),
@@ -116,6 +117,7 @@ function App() {
     [fromLibrary, origin] = useState(false)
   const input = useRef(null)
   const started = useRef(0)
+  const rush = useRef(null)
   const [returnGallery, setReturnGallery] = useState(false)
 
   useEffect(() => {
@@ -207,6 +209,7 @@ function App() {
     show('quote')
   }
   async function generate() {
+    rush.current = null
     started.current = Date.now()
     loading(true)
     setInbox({ step: web ? 'discover' : 'plan' })
@@ -282,6 +285,7 @@ function App() {
   }
   const delivering = busy && inbox?.step === 'deliver'
   const titles = {
+    arcade: t('Vend Rush', '出货小能手'),
     gallery: t('Explore 13 categories', '探索 13 个分类'),
     help: t('How it works', '使用说明'),
     library: t('My apps', '我的应用'),
@@ -515,6 +519,11 @@ function App() {
               : null
           }
         >
+          {popup === 'arcade' && (
+            <div className="practice vend-scene">
+              <Rush t={t} session={rush} />
+            </div>
+          )}
           {popup === 'gallery' && (
             <Gallery
               replays={replays}
@@ -593,6 +602,7 @@ function App() {
           )}
           {popup === 'quote' && busy && (
             <Progress
+              session={rush}
               started={started.current}
               minimize={close}
               inbox={inbox}

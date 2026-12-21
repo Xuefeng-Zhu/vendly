@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import { Check, Minus, Clock3 } from 'lucide-react'
+import { Check, Minus, Clock3, Gamepad2 } from 'lucide-react'
 import { appTheme } from './identity'
 import './vending.css'
+import { Rush } from './rush'
 
 // Coordinates follow the glass, keypad and delivery slot of the original cabinet.
 export const deliveryMs = 1150
@@ -233,7 +234,8 @@ export function Mechanism({ step, app, slot }) {
   )
 }
 
-export function Progress({ inbox, steps, prompt, web, t, started, minimize }) {
+export function Progress({ inbox, steps, prompt, web, t, started, minimize, session }) {
+  const [playing, setPlaying] = useState(false)
   const elapsed = () => Math.floor((Date.now() - started) / 1000)
   const [seconds, tick] = useState(elapsed)
   useEffect(() => {
@@ -258,33 +260,44 @@ export function Progress({ inbox, steps, prompt, web, t, started, minimize }) {
   }
   return (
     <div className="progress">
-      <div className="vend-scene" aria-hidden="true">
-        <div className="cabinet">
-          <img src="/machine.png" alt="" draggable="false" />
-          <Mechanism step={step} app={{ title: inbox.title, prompt }} />
-          <svg className="rays" viewBox="0 0 1122 1402">
-            {[
-              [-30, 198],
-              [1145, 902],
-              [-105, 333],
-            ].map(([x, y], i) => (
-              <g
-                key={i}
-                transform={'translate(' + x + ' ' + y + ') scale(' + (i === 2 ? 0.9 : 1.8) + ')'}
-              >
-                <path
-                  d={star}
-                  fill={i === 2 ? '#2861ff' : '#ffda35'}
-                  stroke="#121212"
-                  strokeWidth="8"
-                  className="glint"
-                  style={{ animationDelay: -i * 0.52 + 's' }}
-                />
-              </g>
-            ))}
-          </svg>
+      {playing && step !== 'deliver' ? (
+        <div className="vend-scene playing">
+          <Rush t={t} session={session} exit={() => setPlaying(false)} />
         </div>
-      </div>
+      ) : (
+        <div className="vend-scene">
+          <div className="cabinet" aria-hidden="true">
+            <img src="/machine.png" alt="" draggable="false" />
+            <Mechanism step={step} app={{ title: inbox.title, prompt }} />
+            <svg className="rays" viewBox="0 0 1122 1402">
+              {[
+                [-30, 198],
+                [1145, 902],
+                [-105, 333],
+              ].map(([x, y], i) => (
+                <g
+                  key={i}
+                  transform={'translate(' + x + ' ' + y + ') scale(' + (i === 2 ? 0.9 : 1.8) + ')'}
+                >
+                  <path
+                    d={star}
+                    fill={i === 2 ? '#2861ff' : '#ffda35'}
+                    stroke="#121212"
+                    strokeWidth="8"
+                    className="glint"
+                    style={{ animationDelay: -i * 0.52 + 's' }}
+                  />
+                </g>
+              ))}
+            </svg>
+          </div>
+          {step !== 'deliver' && (
+            <button className="rush-start" type="button" onClick={() => setPlaying(true)}>
+              <Gamepad2 /> {t('Play Vend Rush', '玩出货小游戏')}
+            </button>
+          )}
+        </div>
+      )}
       <div className="order">
         <p className="order-request" title={prompt}>
           {prompt}

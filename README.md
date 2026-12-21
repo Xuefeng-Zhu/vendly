@@ -6,6 +6,8 @@ Describe a task and Vendly dispenses a small interactive app. For example, ask w
 
 Select **All 13 categories** on the [Vendly homepage](https://vendly-openui.vercel.app). Try a snapshot for free, or use a prompt to generate a new app while [live credits](#hosted-demo) last. Only enter public information. Live generation sends your prompt to external providers.
 
+While your app builds, choose **Play Vend Rush**. Match the three icons from left to right by tapping the shelves or pressing 1–9. Each consecutive order raises the multiplier up to 5×. Your app opens automatically when ready. [Play a practice round](https://vendly-openui.vercel.app/?demo=arcade) without making a generation request.
+
 ## Run locally
 
 Use Node.js 24.14 or later in the 24.x series.
