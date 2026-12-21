@@ -1,6 +1,6 @@
 # Vendly · App Vending Machine
 
-[在线体验](https://vendly-openui.vercel.app) · [13 类免费快照](https://vendly-openui.vercel.app/?demo=gallery) · [一分钟演示](https://youtu.be/jPwhRjUEsqI)
+[在线体验](https://vendly-openui.vercel.app) · [13 类免费快照](https://vendly-openui.vercel.app/?demo=gallery) · [80 秒演示](https://youtu.be/tcre2H1yCQA)
 
 线上版共开放 20 次实时生成，每个 IP 每个 UTC 日最多 3 次。每次预留 0.10 美元，失败和中断也计次。实时请求会发送给外部服务，请只输入公开信息。额度用完后仍可免费使用快照和本地应用。
 

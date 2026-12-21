@@ -1,6 +1,6 @@
 # Vendly · App Vending Machine
 
-[Try Vendly](https://vendly-openui.vercel.app) · [Watch the 60-second demo](https://youtu.be/jPwhRjUEsqI) · [中文说明](README.zh-CN.md)
+[Try Vendly](https://vendly-openui.vercel.app) · [Watch the 80-second demo](https://youtu.be/tcre2H1yCQA) · [中文说明](README.zh-CN.md)
 
 Describe a task and Vendly dispenses a small interactive app. For example, ask which days you can bike to work in Seattle, then adjust your rain limit and watch the qualifying days change. Save your app to reopen it with the same settings in this browser.
 
