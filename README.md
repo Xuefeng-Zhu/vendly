@@ -1,16 +1,31 @@
 # Vendly · App Vending Machine
 
+**Code Olympics Winter Championship 2026 · Discipline: Freestyle**
+
 [Try Vendly](https://vendly-openui.vercel.app) · [Watch the 80-second demo](https://youtu.be/tcre2H1yCQA) · [中文说明](README.zh-CN.md)
 
-Describe a task and Vendly dispenses a small interactive app. For example, ask which days you can bike to work in Seattle, then adjust your rain limit and watch the qualifying days change. Save your app to reopen it with the same settings in this browser.
+How much rain would you risk on a bike commute? In the demo, a 65% chance of rain leaves four days to ride in Seattle. Lower the limit to 20% and only Tuesday qualifies.
 
-Select **All 13 categories** on the [Vendly homepage](https://vendly-openui.vercel.app). Try a snapshot for free, or use a prompt to generate a new app while [live credits](#hosted-demo) last. Only enter public information. Live generation sends your prompt to external providers.
+Vendly turns a question into a small app you can keep. The idea came from the follow-up question. If all you want to change is the rain limit, a slider lets you try ten answers in seconds. Describe the task once, collect the app from the machine, then adjust it locally.
 
-While your app builds, choose **Play Vend Rush**. Match the three icons from left to right by tapping the shelves or pressing 1–9. Each consecutive order raises the multiplier up to 5×. Your app opens automatically when ready. [Play a practice round](https://vendly-openui.vercel.app/?demo=arcade) without making a generation request.
+## Try it without an account or API key
+
+1. Open [Vendly](https://vendly-openui.vercel.app) and tap a shelf icon to dispense one of nine local apps.
+2. Choose **All 13 categories → Try a snapshot → Travel**. Filter the SFO–LAX flights by departure time. The records are a snapshot of a real lookup. The controls run in your browser.
+3. Select **Save**, close the app and reopen it from **My apps**. Your filter stays in place in this browser.
+4. [Play Vend Rush](https://vendly-openui.vercel.app/?demo=arcade). Match the three icons in order by tapping shelves or pressing 1–9. In a live build the game ends when the machine dispenses your app.
+
+The same tour works locally. The [video](https://youtu.be/tcre2H1yCQA) shows a custom build with the wait shortened, including [the game at 0:46](https://youtu.be/tcre2H1yCQA?t=46) and [the bike planner at 0:57](https://youtu.be/tcre2H1yCQA?t=57). The free examples remain available after the [shared live allowance](#hosted-demo) runs out.
+
+## Design decisions
+
+- **Keep the data and the controls together.** Each generated app carries a bounded snapshot. OpenUI renders the app, and QuickJS runs its interaction logic locally. Moving a slider costs no extra model calls. Saved data stays as recorded, so a new forecast needs a fresh lookup.
+- **Make the wait visible.** The machine lights up as Vendly discovers a tool, fetches data and builds the interface. You can play Vend Rush during that wait or inspect the receipt afterward to see which calls ran and what they cost.
+- **Limit external actions.** The server checks Monid tool schemas and prices before allowing at most one read-only data lookup. Generated code has no direct network access. Only a restricted set of controls and drawing instructions reaches React.
 
 ## Run locally
 
-Use Node.js 24.14 or later in the 24.x series.
+Use Node.js 24.14 or later in the 24.x series. From a clean checkout, run the following in the repository root. No environment file is needed for the free examples.
 
 ```sh
 npm ci
@@ -18,19 +33,23 @@ npm run build
 npm start
 ```
 
-Open [Vendly](http://127.0.0.1:4199/). Try **All 13 categories → Travel** and filter flights by departure time, or select **Gen AI** and adjust the palette. These are interactive snapshots. Their data stays as recorded. The nine shelf shortcuts, saved apps and gallery work without an account or paid calls.
+Open [Vendly](http://127.0.0.1:4199/) or jump to [Vend Rush](http://127.0.0.1:4199/?demo=arcade).
 
-## Generate a custom app
+## How AI was used
 
-Set `MONID_API_KEY` in a local, untracked `.env.local` and restart the server. Run it on your own trusted machine only. Use public data in prompts. Live generation sends your request to external providers and can incur charges. Review the quoted cap before generating.
+**During development**, I used OpenAI Codex to help design and implement the vending machine, connect the APIs, write tests, debug the interaction flow and prepare the demo and documentation. The repository includes automated checks for generated interactions, tool selection, quota enforcement and the game.
+
+**At runtime**, Vendly uses Claude Haiku 5.5 through Monid by default to plan a lookup, generate the UI and repair invalid output. Gemini is an alternative and was used for the recorded gallery examples. The user can inspect the generated program under **Under the hood**. Model output can contain mistakes.
+
+## Generate a custom app (optional)
+
+On the hosted site, use a prompt while [live credits](#hosted-demo) last. To run live generation locally, set `MONID_API_KEY` in an untracked `.env.local` and restart the server on your own trusted machine. Use public data in prompts. Live generation sends your request to external providers and can incur charges. Review the quoted cap before generating.
 
 Try this prompt from the demo.
 
 > Seattle 7-day weather forecast for biking. Make a rain chart with weekday labels, a slider and a ride day count.
 
-- **Monid** discovers candidate tools. Vendly checks schemas and prices, then uses Claude Haiku 5.5 by default to plan up to one public lookup. You can choose Gemini or disable tool discovery. Requests can fail or return incomplete data. The receipt lists recorded charges. The video shows a successful run with generation time compressed.
-- **OpenUI** renders a MiniApp program. The Studio component evaluates generated controls in QuickJS and passes a restricted UI description to React. Use the slider, filter records or edit fields without another paid call. Open the receipt and **Under the hood** to see the tool selection and OpenUI program.
-- **Saved apps** and edits stay in local browser storage. The local server reuses results for repeated requests with the same prompt, model and discovery setting, including failures. Each new generation on the hosted demo uses a slot.
+Select **Vend app**, review the model and tool discovery settings, then confirm. External services can fail or return incomplete data. The local server caches repeated requests with the same prompt, model and discovery setting, including failures. Each new generation on the hosted demo uses a slot.
 
 ## Checks
 
