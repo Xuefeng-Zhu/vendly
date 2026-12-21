@@ -4,7 +4,7 @@
 
 Describe a task and Vendly dispenses a small interactive app. For example, ask which days you can bike to work in Seattle, then adjust your rain limit and watch the qualifying days change. Save your app to reopen it with the same settings in this browser.
 
-Start with the [13-category gallery](https://vendly-openui.vercel.app/?demo=gallery). Try a snapshot for free, or use a prompt to generate a new app while [live credits](#hosted-demo) last. Only enter public information. Live generation sends your prompt to external providers.
+Select **All 13 categories** on the [Vendly homepage](https://vendly-openui.vercel.app). Try a snapshot for free, or use a prompt to generate a new app while [live credits](#hosted-demo) last. Only enter public information. Live generation sends your prompt to external providers.
 
 ## Run locally
 
