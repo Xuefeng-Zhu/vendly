@@ -33,3 +33,11 @@ Try this prompt from the demo.
 Run `npm test` for the offline suite. With the server running and Chrome installed, `npm run smoke` and `node test/gallery.js` exercise the browser UI. The live test and coverage scripts call paid providers. See the [test notes](README.zh-CN.md) before running them.
 
 Built for the OpenUI Burn the Chat buildathon.
+
+## Hosted demo
+
+On Vercel, use the Vite preset and Node 24. Create a private Vercel Blob store dedicated to this project and connect it to Production only. Set a sensitive, production-only `MONID_API_KEY` with Runs create and get permissions. Redeploy after changing configuration.
+
+The public demo allows 20 live generation attempts in total, including smoke tests, and three per IP per UTC day. Each attempt reserves up to $0.10 of the $2 Monid budget before contacting the provider. Failed or interrupted requests also consume a slot. Retries on the hosted demo count as new attempts. This cap applies to the demo's Monid requests, not Vercel resource usage. The gallery and local apps do not use the generation allowance.
+
+The private ledger holds salted daily identifiers, not prompts or raw IP addresses. Conditional writes coordinate concurrent functions across deployments. Do not delete or replace the store or ledger while a campaign is active. Loss of that history would reset the allowance. If the ledger cannot be read or updated, new paid calls stop.

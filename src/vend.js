@@ -4,12 +4,16 @@ export async function vendCustom(prompt, web, status, onProgress, engine = defau
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'X-Vend': status.token,
+      ...(status.token ? { 'X-Vend': status.token } : {}),
       Accept: 'application/x-ndjson',
     },
     body: JSON.stringify({ prompt, web, engine, estimate: status.budget }),
   })
-  if (!res.ok) throw Error()
+  if (res.status === 429) {
+    const { error } = await res.json()
+    throw Error(error === 'daily' ? 'daily' : 'total')
+  }
+  if (!res.ok) throw Error('unavailable')
   if (!res.headers.get('content-type')?.includes('ndjson')) return res.json()
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader()
   let pending = ''

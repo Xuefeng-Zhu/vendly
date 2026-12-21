@@ -1,0 +1,9 @@
+{
+  "framework":"vite",
+  "functions":{"api/vend.js":{"maxDuration":240,"includeFiles":"node_modules/@jitl/quickjs-wasmfile-release-sync/dist/*.wasm"}},
+  "headers":[{"source":"/(.*)","headers":[
+    {"key":"Referrer-Policy","value":"same-origin"},
+    {"key":"X-Content-Type-Options","value":"nosniff"},
+    {"key":"X-Frame-Options","value":"DENY"}
+  ]}]
+}

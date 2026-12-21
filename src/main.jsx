@@ -246,8 +246,30 @@ function App() {
         return
       }
       await deliver(data)
-    } catch {
+    } catch (error) {
       show('quote')
+      if (status.hosted) {
+        if (error.message === 'daily')
+          return fail(
+            t(
+              'Daily limit reached for this network. Try the free gallery or return after 00:00 UTC.',
+              '本网络今日已达上限，请先试用免费快照或在 UTC 零点后再来。',
+            ),
+          )
+        if (error.message === 'total')
+          return fail(
+            t(
+              'The shared generation budget is used up. Try the free gallery or the nine shelf apps.',
+              '本次体验预算已用完。仍可免费使用分类快照或货架应用。',
+            ),
+          )
+        return fail(
+          t(
+            'Live generation is unavailable. The free gallery and shelf apps are still available.',
+            '在线生成暂不可用，仍可免费使用分类快照和货架应用。',
+          ),
+        )
+      }
       fail(
         t(
           'Could not vend. Check Monid activity before retrying. This server remembers failed attempts until restart.',
@@ -653,10 +675,15 @@ function App() {
                         'Monid checks the catalog and can run one public lookup. ',
                         'Monid 会按需求查找工具，最多执行一次公开数据查询。',
                       )}
-                    {t(
-                      'Includes planning, generation and one optional repair. Repeated requests reuse this session’s result.',
-                      '费用包含规划、生成和最多一次修正。相同需求会复用本次服务的结果。',
-                    )}
+                    {status.hosted
+                      ? t(
+                          'Up to 3 attempts per IP per UTC day, 20 total across this demo. Failed attempts count. Use public data only.',
+                          '每个 IP 每个 UTC 日限 3 次，本次演示共 20 次，失败也计入次数。请仅使用公开数据。',
+                        )
+                      : t(
+                          'Includes planning, generation and one optional repair. Repeated requests reuse this session’s result.',
+                          '费用包含规划、生成和最多一次修正。相同需求会复用本次服务的结果。',
+                        )}
                   </p>
                   <button
                     className="primary full"
@@ -669,10 +696,15 @@ function App() {
                 </>
               ) : (
                 <p>
-                  {t(
-                    'Set MONID_API_KEY on the local server and restart to enable custom generation.',
-                    '在本地服务端配置 MONID_API_KEY 并重启，即可启用自定义生成。',
-                  )}
+                  {status.hosted
+                    ? t(
+                        'Try a free gallery app while live generation is offline.',
+                        '实时生成关闭时，可以免费试用分类快照。',
+                      )
+                    : t(
+                        'Set MONID_API_KEY on the local server and restart to enable custom generation.',
+                        '在本地服务端配置 MONID_API_KEY 并重启，即可启用自定义生成。',
+                      )}
                 </p>
               )}
               {match < 0 && !compare && (
