@@ -1,10 +1,12 @@
 # Vendly · App Vending Machine
 
-[Watch the 60-second demo](https://youtu.be/jPwhRjUEsqI) · [中文说明](README.zh-CN.md)
+[Try Vendly](https://vendly-openui.vercel.app) · [Watch the 60-second demo](https://youtu.be/jPwhRjUEsqI) · [中文说明](README.zh-CN.md)
 
 Describe a task and Vendly dispenses a small interactive app. For example, ask which days you can bike to work in Seattle, then adjust your rain limit and watch the qualifying days change. Save your app to reopen it with the same settings in this browser.
 
-## Try it
+Start with the [13-category gallery](https://vendly-openui.vercel.app/?demo=gallery). Try a snapshot for free, or use a prompt to generate a new app while [live credits](#hosted-demo) last. Only enter public information. Live generation sends your prompt to external providers.
+
+## Run locally
 
 Use Node.js 24.14 or later in the 24.x series.
 
@@ -26,7 +28,7 @@ Try this prompt from the demo.
 
 - **Monid** discovers candidate tools. Vendly checks schemas and prices, then uses Claude Haiku 5.5 by default to plan up to one public lookup. You can choose Gemini or disable tool discovery. Requests can fail or return incomplete data. The receipt lists recorded charges. The video shows a successful run with generation time compressed.
 - **OpenUI** renders a MiniApp program. The Studio component evaluates generated controls in QuickJS and passes a restricted UI description to React. Use the slider, filter records or edit fields without another paid call. Open the receipt and **Under the hood** to see the tool selection and OpenUI program.
-- **Saved apps** and edits stay in local browser storage. Repeated requests with the same prompt, model and discovery setting reuse the running server’s result, including failures.
+- **Saved apps** and edits stay in local browser storage. The local server reuses results for repeated requests with the same prompt, model and discovery setting, including failures. Each new generation on the hosted demo uses a slot.
 
 ## Checks
 
