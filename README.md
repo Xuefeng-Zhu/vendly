@@ -15,7 +15,7 @@ Vendly turns a question into a small app you can keep. The idea came from the fo
 3. Select **Save**, close the app and reopen it from **My apps**. Your filter stays in place in this browser.
 4. [Play Vend Rush](https://vendly-openui.vercel.app/?demo=arcade). Match the three icons in order by tapping shelves or pressing 1–9. In a live build the game ends when the machine dispenses your app.
 
-The same tour works locally. The [video](https://youtu.be/tcre2H1yCQA) shows a custom build with the wait shortened, including [the game at 0:46](https://youtu.be/tcre2H1yCQA?t=46) and [the bike planner at 0:57](https://youtu.be/tcre2H1yCQA?t=57). The free examples remain available after the [shared live allowance](#hosted-demo) runs out.
+For the same tour on your machine, follow [Run locally](#run-locally). The [video](https://youtu.be/tcre2H1yCQA) shows a custom build with the wait shortened, including [the game at 0:46](https://youtu.be/tcre2H1yCQA?t=46) and [the bike planner at 0:57](https://youtu.be/tcre2H1yCQA?t=57). The free examples remain available after the [shared live allowance](#hosted-demo) runs out.
 
 ## Design decisions
 
@@ -39,7 +39,7 @@ Open [Vendly](http://127.0.0.1:4199/) or jump to [Vend Rush](http://127.0.0.1:41
 
 **During development**, I used OpenAI Codex to help design and implement the vending machine, connect the APIs, write tests, debug the interaction flow and prepare the demo and documentation. The repository includes automated checks for generated interactions, tool selection, quota enforcement and the game.
 
-**At runtime**, Vendly uses Claude Haiku 5.5 through Monid by default to plan a lookup, generate the UI and repair invalid output. Gemini is an alternative and was used for the recorded gallery examples. The user can inspect the generated program under **Under the hood**. Model output can contain mistakes.
+**At runtime**, Vendly uses Claude Haiku 5.5 through Monid by default to plan a lookup, generate the UI and repair invalid output. Gemini is an alternative and was used for the recorded gallery examples. Open **Under the hood** to inspect the generated program. Model output can contain mistakes.
 
 ## Generate a custom app (optional)
 
