@@ -36,8 +36,6 @@ Try this prompt from the demo.
 
 Run `npm test` for the offline suite. With the server running and Chrome installed, `npm run smoke` and `node test/gallery.js` exercise the browser UI. The live test and coverage scripts call paid providers. See the [test notes](README.zh-CN.md) before running them.
 
-Built for the OpenUI Burn the Chat buildathon.
-
 ## Hosted demo
 
 On Vercel, use the Vite preset and Node 24. Create a private Vercel Blob store dedicated to this project and connect it to Production only. Set a sensitive, production-only `MONID_API_KEY` with Runs create and get permissions. Redeploy after changing configuration.
